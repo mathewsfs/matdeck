@@ -420,6 +420,4 @@ uso de IA (Claude Code e Codex CLI), ventoinhas (CoolerControl) e ícone na band
 ## [1.2.0] - 2026-10-14
 
 [Não lançado]: https://github.com/mathewsfs/matdeck/compare/v2.0.0-beta.1...HEAD
-[2.0.0-beta.1]: https://github.com/mathewsfs/matdeck/compare/v1.4.0-beta.1...v2.0.0-beta.1
-[1.4.0-beta.1]: https://github.com/mathewsfs/matdeck/compare/v1.3.1...v1.4.0-beta.1
-[1.3.1]: https://github.com/mathewsfs/matdeck/releases/tag/v1.3.1
+[2.0.0-beta.1]: https://github.com/mathewsfs/matdeck/releases/tag/v2.0.0-beta.1
