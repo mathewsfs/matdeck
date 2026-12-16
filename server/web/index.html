@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="color-scheme" content="dark light">
+    <title>MatDeck</title>
+    <link rel="icon" href="icon-192.png">
+    <link rel="manifest" href="manifest.webmanifest">
+    <meta name="mobile-web-app-capable" content="yes">
+    <!-- iOS: "Adicionar à Tela de Início" no Safari abre o deck sem barra de endereço (o único modo de tela cheia no iPad) -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="MatDeck">
+    <link rel="apple-touch-icon" href="icon-192.png">
+    <meta name="theme-color" content="#0B0F17">
+    <script>
+        // Antes do primeiro paint (evita flash): o tamanho da fonte das teclas e o tema (data-tema: dia, noite ou
+        // madrugada), com a mesma conta do pickTheme do app.js, que ainda não carregou: a escolha deste aparelho
+        // (matdeck.tema) ou a cópia do deckConfig (tema fixo, ou o automático pelo relógio com os inícios de temaHorarios;
+        // inválido = o padrão). O Escuro/Claro da V1 (matdeck.theme) sai: o aparelho volta ao automático. Só ES5 aqui.
+        // Na prévia do gerenciador (?previa=1 dentro de um iframe, como o PREVIEW do app.js) o storage não é lido nem
+        // tocado: fica o tema padrão pelo relógio até o deckConfig da mensagem chegar.
+        (function () {
+            var root = document.documentElement;
+            var store = null;
+            var preview = false;
+            try { preview = /[?&]previa=1(?:&|$)/.test(window.location.search) && window.parent !== window; } catch (e) {}
+            if (!preview) try { store = window.localStorage; } catch (e) {}
+            function get(key) { try { return store ? store.getItem(key) : null; } catch (e) { return null; } }
+            var font = get('matdeck.font');
+            if (font === 's' || font === 'l') root.setAttribute('data-font', font);
+            try { if (store) store.removeItem('matdeck.theme'); } catch (e) {}
+            var cfg = null;
+            try { cfg = JSON.parse(get('matdeck.deckConfig')); } catch (e) {}
+            if (!cfg || typeof cfg !== 'object') cfg = {};
+            var themes = ['dia', 'noite', 'madrugada'];
+            var defaults = { dia: '06:00', noite: '18:00', madrugada: '00:00' };
+            function isTheme(v) { return v === 'dia' || v === 'noite' || v === 'madrugada'; }
+            var choice = get('matdeck.tema');
+            var tema = isTheme(choice) ? choice : (isTheme(cfg.tema) ? cfg.tema : null);
+            if (!tema) {
+                var hours = cfg.temaHorarios && typeof cfg.temaHorarios === 'object' ? cfg.temaHorarios : {};
+                var now = new Date();
+                var minutes = now.getHours() * 60 + now.getMinutes();
+                var bestAgo = Infinity;
+                for (var i = 0; i < themes.length; i++) {
+                    var v = hours[themes[i]];
+                    if (typeof v !== 'string' || !/^([01]\d|2[0-3]):[0-5]\d$/.test(v)) v = defaults[themes[i]];
+                    var ago = ((minutes - (Number(v.slice(0, 2)) * 60 + Number(v.slice(3)))) % 1440 + 1440) % 1440;
+                    if (ago < bestAgo) { tema = themes[i]; bestAgo = ago; }
+                }
+            }
+            root.setAttribute('data-tema', tema);
+        })();
+    </script>
+    <link rel="stylesheet" href="style.css?v=1.3.1">
+</head>
+<body>
+    <!-- SVG sprite -->
+    <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+        <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 6 6 18M6 6l12 12"/>
+        </symbol>
+        <symbol id="i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/>
+        </symbol>
+        <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6M10 14 21 3"/>
+        </symbol>
+    </svg>
+
+    <div class="deck-container">
+        <!-- HUD de hardware: só aparece quando o perfil define showHardwareHud === true -->
+        <section class="hardware-hud" id="hardware-hud" aria-label="Telemetria de hardware" hidden>
+            <div class="stat-card" id="hud-cpu">
+                <div class="stat-content">
+                    <span class="stat-name">CPU</span>
+                    <span class="stat-value" id="hud-cpu-val">--%</span>
+                    <span class="stat-sub" id="hud-cpu-temp">--°C</span>
+                </div>
+                <div class="stat-bar" aria-hidden="true"><div class="stat-bar-fill" id="hud-cpu-bar"></div></div>
+            </div>
+            <div class="stat-card" id="hud-gpu">
+                <div class="stat-content">
+                    <span class="stat-name">GPU</span>
+                    <span class="stat-value" id="hud-gpu-val">--%</span>
+                    <span class="stat-sub" id="hud-gpu-temp">--°C</span>
+                </div>
+                <div class="stat-bar" aria-hidden="true"><div class="stat-bar-fill" id="hud-gpu-bar"></div></div>
+            </div>
+            <div class="stat-card" id="hud-vram">
+                <div class="stat-content">
+                    <span class="stat-name">VRAM</span>
+                    <span class="stat-value" id="hud-vram-val">-- GB</span>
+                    <span class="stat-sub" id="hud-vram-pct">--%</span>
+                </div>
+                <div class="stat-bar" aria-hidden="true"><div class="stat-bar-fill" id="hud-vram-bar"></div></div>
+            </div>
+            <div class="stat-card" id="hud-ram">
+                <div class="stat-content">
+                    <span class="stat-name">RAM</span>
+                    <span class="stat-value" id="hud-ram-val">-- GB</span>
+                    <span class="stat-sub" id="hud-ram-pct">--%</span>
+                </div>
+                <div class="stat-bar" aria-hidden="true"><div class="stat-bar-fill" id="hud-ram-bar"></div></div>
+            </div>
+        </section>
+
+        <!-- Grade de teclas (deslize horizontal: página de continuação; além da primeira ou da última, perfil) -->
+        <main class="deck-grid-wrap" id="deck-grid-wrap">
+            <div class="deck-grid" id="deck-grid" role="group" aria-label="Teclas do deck" aria-busy="true"></div>
+            <!-- Faces (loadFace): uma secção do trilho cada, irmãs do #deck-grid; o app.js põe a posição e mostra só as que existem -->
+            <div class="face-rail" id="face-mesa" role="group" aria-label="Mesa" hidden></div>
+            <div class="face-rail" id="face-tocando" role="group" aria-label="Tocando" hidden></div>
+            <div class="face-rail" id="face-sistema" role="group" aria-label="Sistema" hidden></div>
+            <div class="deck-dots" id="deck-dots" hidden></div>
+            <!-- Faixa de pé: o nome do perfil (botão que abre a lista de perfis só na página Perfil de um trilho com faces; nas
+                 outras, só texto) e o anel de conexão (abre as opções), postos em px pelo app.js -->
+            <button type="button" class="deck-profile-name" id="deck-profile-name" aria-haspopup="dialog" aria-expanded="false" aria-controls="profile-sheet" aria-disabled="true" tabindex="-1" hidden></button>
+            <button type="button" class="deck-ring" id="deck-ring" aria-label="Conexão e opções" aria-haspopup="dialog" aria-expanded="false" aria-controls="sheet" data-state="connecting"></button>
+            <div class="deck-overlay" id="deck-overlay" hidden>
+                <div class="deck-overlay-card" id="deck-overlay-main">
+                    <span class="spinner" aria-hidden="true"></span>
+                    <p class="deck-overlay-title" id="deck-overlay-title">Conectando ao servidor...</p>
+                    <p class="deck-overlay-sub" id="deck-overlay-sub">As teclas aparecem assim que o MatDeck responder.</p>
+                </div>
+                <!-- Dispositivo da rede ainda não emparelhado: o PIN aparece no gerenciador, no computador -->
+                <div class="deck-overlay-card pair-card" id="pair-card" hidden>
+                    <p class="deck-overlay-title">Conectar a este computador</p>
+                    <p class="deck-overlay-sub">Abra o gerenciador do MatDeck no computador: o PIN deste aparelho aparece lá. Digite-o aqui uma vez; o aparelho fica lembrado.</p>
+                    <form class="pair-form" id="pair-form" autocomplete="off" novalidate>
+                        <input class="pair-input" id="pair-pin" type="tel" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="····" aria-label="PIN de 4 dígitos" autocomplete="off">
+                        <button type="submit" class="pair-btn" id="pair-submit">Conectar</button>
+                    </form>
+                    <p class="pair-status" id="pair-status" role="status" aria-live="polite"></p>
+                </div>
+            </div>
+            <div class="swipe-label" id="swipe-label" role="status" aria-live="polite" hidden></div>
+        </main>
+    </div>
+
+    <!-- Folha de opções do tablet -->
+    <div class="sheet-backdrop" id="sheet" hidden>
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+            <div class="sheet-head">
+                <span class="sheet-status">
+                    <span class="sheet-status-dot" id="sheet-status-dot" aria-hidden="true"></span>
+                    <span id="sheet-title">Conectando...</span>
+                </span>
+                <button type="button" class="sheet-close" id="sheet-close" aria-label="Fechar">
+                    <svg class="ico" aria-hidden="true"><use xlink:href="#i-close" href="#i-close"/></svg>
+                </button>
+            </div>
+
+            <dl class="sheet-info">
+                <div><dt>Perfil</dt><dd id="sheet-profile">—</dd></div>
+                <div><dt>Endereço</dt><dd id="sheet-ip" class="mono">—</dd></div>
+            </dl>
+
+            <div class="sheet-row">
+                <span class="sheet-label" id="tema-label">Tema</span>
+                <div class="segmented segmented-wide" role="group" aria-labelledby="tema-label" id="tema-seg">
+                    <button type="button" data-tema-value="pc" aria-pressed="true">Igual ao PC</button>
+                    <button type="button" data-tema-value="dia" aria-pressed="false">Dia</button>
+                    <button type="button" data-tema-value="noite" aria-pressed="false">Noite</button>
+                    <button type="button" data-tema-value="madrugada" aria-pressed="false">Madrugada</button>
+                </div>
+            </div>
+
+            <div class="sheet-row">
+                <span class="sheet-label" id="font-label">Fonte das teclas</span>
+                <div class="segmented" role="group" aria-labelledby="font-label" id="font-seg">
+                    <button type="button" data-font-value="s" aria-pressed="false" aria-label="Pequena">P</button>
+                    <button type="button" data-font-value="m" aria-pressed="true" aria-label="Média">M</button>
+                    <button type="button" data-font-value="l" aria-pressed="false" aria-label="Grande">G</button>
+                </div>
+            </div>
+
+            <div class="sheet-row">
+                <span class="sheet-label" id="awake-label">Manter tela acesa</span>
+                <div class="segmented" role="group" aria-labelledby="awake-label" id="awake-seg">
+                    <button type="button" data-awake-value="on" aria-pressed="true">Sim</button>
+                    <button type="button" data-awake-value="off" aria-pressed="false">Não</button>
+                </div>
+                <span class="sheet-hint" id="awake-status" aria-live="polite"></span>
+            </div>
+
+            <button type="button" class="sheet-btn" id="btn-fullscreen">
+                <svg class="ico" aria-hidden="true"><use xlink:href="#i-expand" href="#i-expand"/></svg>
+                <span id="btn-fullscreen-label">Tela cheia</span>
+            </button>
+
+            <a class="sheet-link" href="/manage" target="_blank" rel="noopener">
+                <svg class="ico" aria-hidden="true"><use xlink:href="#i-external" href="#i-external"/></svg>
+                Abrir gerenciador
+            </a>
+        </div>
+    </div>
+
+    <!-- Lista de perfis (toque no nome do perfil, no pé da página Perfil): escolher manda switchProfile -->
+    <div class="sheet-backdrop" id="profile-sheet" hidden>
+        <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="profile-sheet-title">
+            <div class="sheet-head">
+                <span class="sheet-status">
+                    <span id="profile-sheet-title">Perfis</span>
+                </span>
+                <button type="button" class="sheet-close" id="profile-sheet-close" aria-label="Fechar">
+                    <svg class="ico" aria-hidden="true"><use xlink:href="#i-close" href="#i-close"/></svg>
+                </button>
+            </div>
+            <div class="profile-list" id="profile-list" role="group" aria-labelledby="profile-sheet-title"></div>
+        </div>
+    </div>
+
+    <!-- Sonda das áreas seguras (entalhe, barra de status, cantos): o CSS dá a ela o padding de env()/constant() e o
+         app.js lê o valor computado (readSafeInsets) -->
+    <div id="safe-probe" aria-hidden="true"></div>
+
+    <!-- Toasts -->
+    <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+    <!-- Motor de layout e renderizadores das faces (ES5 escrito à mão, fora do Babel): o app.js e o app.legacy.js
+         usam o window.MatDeckLayout e o window.MatDeckFaces -->
+    <script src="layout.js?v=1.3.1"></script>
+    <script src="faces.js?v=1.3.1"></script>
+    <script src="vendor/nosleep.min.js?v=1.3.1"></script>
+    <script>
+        // Escolhe o deck: app.js (navegadores atuais) ou app.legacy.js (ES5, Safari 9 do iPad 2 etc.).
+        // Se nem o legado rodar, mostra um aviso em vez da tela preta. Só sintaxe ES5 aqui.
+        (function () {
+            var legacy = /[?&]compat=1\b/.test(location.search);
+            if (!legacy) {
+                try { new Function('"use strict"; async () => {}; const [a] = [1]; class X {} for (const x of []) {} ({...{}});'); }
+                catch (e) { legacy = true; }
+            }
+            function tooOld(detail) {
+                var box = document.createElement('div');
+                box.style.cssText = 'position:fixed;left:0;top:0;right:0;bottom:0;z-index:99999;display:-webkit-flex;display:flex;-webkit-align-items:center;align-items:center;-webkit-justify-content:center;justify-content:center;background:#0B0F17;color:#E5E7EB;font:16px/1.5 -apple-system,Helvetica,Arial,sans-serif;padding:24px;text-align:center';
+                box.innerHTML = '<div><div style="font-size:22px;font-weight:600;margin-bottom:8px">O MatDeck não abriu neste navegador</div>' +
+                    '<div style="color:#9CA3AF">' + detail + '<br>Use um navegador mais novo (Chrome 60+, Safari 10+) ou recarregue a página.</div></div>';
+                document.body.appendChild(box);
+            }
+            var firstError = '';
+            window.onerror = function (msg, src, line) { if (!firstError) firstError = String(msg) + (line ? ' (linha ' + line + ')' : ''); };
+            var s = document.createElement('script');
+            s.src = legacy ? 'app.legacy.js?v=1.3.1' : 'app.js?v=1.3.1';
+            s.async = false;
+            function errHtml() { return firstError ? '<br><code style="color:#F87171">' + firstError.replace(/</g, '&lt;') + '</code>' : ''; }
+            s.onload = function () {
+                var name = s.src.split('/').pop().split('?')[0];
+                if (!window.MATDECK_APP_LOADED) { tooOld('O script ' + name + ' carregou, mas não rodou.' + errHtml()); return; }
+                if (!window.MATDECK_APP_BOOTED) { tooOld('O script ' + name + ' parou durante a inicialização.' + errHtml()); return; }
+                // Deck no ar: erro não tratado dali em diante aparece numa faixa (toque para fechar), não some no console
+                window.onerror = function (msg, src, line) {
+                    var bar = document.getElementById('js-error-bar');
+                    if (bar) return;
+                    bar = document.createElement('div');
+                    bar.id = 'js-error-bar';
+                    // Com as áreas seguras (--safe-*, gravadas pelo app.js): borda da cor da faixa, fora do entalhe e da barra de início
+                    bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:99998;background:#7F1D1D;color:#FEE2E2;font:13px/1.4 -apple-system,Helvetica,Arial,sans-serif;padding:8px 12px;' +
+                        'border:0 solid #7F1D1D;border-right-width:var(--safe-r,0px);border-bottom-width:var(--safe-b,0px);border-left-width:var(--safe-l,0px)';
+                    bar.textContent = 'Erro no deck: ' + msg + (line ? ' (linha ' + line + ')' : '');
+                    bar.onclick = function () { bar.parentNode.removeChild(bar); };
+                    document.body.appendChild(bar);
+                };
+            };
+            s.onerror = function () { tooOld('Não foi possível baixar o script do deck.'); };
+            document.body.appendChild(s);
+        })();
+    </script>
+</body>
+</html>

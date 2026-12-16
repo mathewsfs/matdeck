@@ -1,0 +1,503 @@
+{
+ "mesa": {
+  "id": "mesa",
+  "nome": "Mesa",
+  "base": {
+   "cols": 6,
+   "rows": 4
+  },
+  "larga": {
+   "cols": 7,
+   "rows": 4
+  },
+  "blocos": [
+   {
+    "id": "hora",
+    "tipo": "hora",
+    "prio": 100,
+    "base": [
+     0,
+     0,
+     4,
+     2
+    ],
+    "larga": [
+     0,
+     0,
+     5,
+     2
+    ]
+   },
+   {
+    "id": "mic",
+    "tipo": "mic",
+    "prio": 95,
+    "base": [
+     4,
+     0
+    ],
+    "larga": [
+     5,
+     0
+    ]
+   },
+   {
+    "id": "surdo",
+    "tipo": "surdo",
+    "prio": 90,
+    "base": [
+     5,
+     0
+    ],
+    "larga": [
+     6,
+     0
+    ]
+   },
+   {
+    "id": "falar",
+    "tipo": "falar",
+    "prio": 85,
+    "base": [
+     4,
+     1
+    ],
+    "larga": [
+     5,
+     1
+    ]
+   },
+   {
+    "id": "focar",
+    "tipo": "focar",
+    "prio": 65,
+    "base": [
+     5,
+     1
+    ],
+    "larga": [
+     6,
+     1
+    ]
+   },
+   {
+    "id": "agora",
+    "tipo": "agora",
+    "prio": 70,
+    "base": [
+     0,
+     2,
+     3,
+     2
+    ],
+    "larga": [
+     0,
+     2,
+     3,
+     2
+    ]
+   },
+   {
+    "id": "ctx",
+    "tipo": "contexto",
+    "prio": 80,
+    "base": [
+     3,
+     2,
+     3,
+     2
+    ],
+    "larga": [
+     3,
+     2,
+     4,
+     2
+    ]
+   }
+  ]
+ },
+ "tocando": {
+  "id": "tocando",
+  "nome": "Tocando",
+  "base": {
+   "cols": 7,
+   "rows": 5
+  },
+  "larga": {
+   "cols": 8,
+   "rows": 5
+  },
+  "blocos": [
+   {
+    "id": "capa",
+    "tipo": "capa",
+    "prio": 90,
+    "base": [
+     0,
+     0,
+     4,
+     4
+    ],
+    "larga": [
+     0,
+     0,
+     4,
+     4
+    ]
+   },
+   {
+    "id": "prev",
+    "tipo": "prev",
+    "prio": 96,
+    "base": [
+     0,
+     4
+    ],
+    "larga": [
+     0,
+     4
+    ]
+   },
+   {
+    "id": "pause",
+    "tipo": "pause",
+    "prio": 100,
+    "base": [
+     1,
+     4,
+     2,
+     1
+    ],
+    "larga": [
+     1,
+     4,
+     2,
+     1
+    ]
+   },
+   {
+    "id": "next",
+    "tipo": "next",
+    "prio": 95,
+    "base": [
+     3,
+     4
+    ],
+    "larga": [
+     3,
+     4
+    ]
+   },
+   {
+    "id": "hora",
+    "tipo": "hora",
+    "prio": 80,
+    "base": [
+     4,
+     0,
+     3,
+     1
+    ],
+    "larga": [
+     4,
+     0,
+     4,
+     1
+    ],
+    "formas": {
+     "tablet-empe": {
+      "w": 2
+     },
+     "celular-empe": {
+      "w": 2
+     },
+     "celular-deitado": {
+      "w": 2,
+      "ordem": 1
+     }
+    }
+   },
+   {
+    "id": "ctx",
+    "tipo": "contexto",
+    "prio": 65,
+    "base": [
+     4,
+     1,
+     3,
+     1
+    ],
+    "larga": [
+     4,
+     1,
+     4,
+     1
+    ],
+    "formas": {
+     "celular-empe": {
+      "w": 2
+     }
+    }
+   },
+   {
+    "id": "faixa",
+    "tipo": "faixa",
+    "prio": 85,
+    "base": [
+     4,
+     2,
+     3,
+     2
+    ],
+    "larga": [
+     4,
+     2,
+     4,
+     2
+    ]
+   },
+   {
+    "id": "vol",
+    "tipo": "volume",
+    "prio": 70,
+    "base": [
+     4,
+     4,
+     3,
+     1
+    ],
+    "larga": [
+     4,
+     4,
+     4,
+     1
+    ]
+   }
+  ]
+ },
+ "sistema": {
+  "id": "sistema",
+  "nome": "Sistema",
+  "base": {
+   "cols": 6,
+   "rows": 4
+  },
+  "larga": {
+   "cols": 7,
+   "rows": 4
+  },
+  "blocos": [
+   {
+    "id": "cpu",
+    "tipo": "grande",
+    "k": "cpu",
+    "prio": 85,
+    "base": [
+     0,
+     0,
+     2,
+     2
+    ],
+    "larga": [
+     0,
+     0,
+     2,
+     2
+    ]
+   },
+   {
+    "id": "gpu",
+    "tipo": "grande",
+    "k": "gpu",
+    "prio": 80,
+    "base": [
+     2,
+     0,
+     2,
+     2
+    ],
+    "larga": [
+     2,
+     0,
+     2,
+     2
+    ]
+   },
+   {
+    "id": "ram",
+    "tipo": "grande",
+    "k": "ram",
+    "prio": 75,
+    "base": [
+     0,
+     2,
+     2,
+     2
+    ],
+    "larga": [
+     0,
+     2,
+     2,
+     2
+    ]
+   },
+   {
+    "id": "ia",
+    "tipo": "grandeIa",
+    "prio": 70,
+    "base": [
+     2,
+     2,
+     2,
+     2
+    ],
+    "larga": [
+     2,
+     2,
+     2,
+     2
+    ]
+   },
+   {
+    "id": "hora",
+    "tipo": "hora",
+    "prio": 100,
+    "base": [
+     4,
+     0,
+     2,
+     1
+    ],
+    "larga": [
+     4,
+     0,
+     3,
+     1
+    ],
+    "formas": {
+     "celular-deitado": {
+      "lado": "dir"
+     }
+    }
+   },
+   {
+    "id": "ctx",
+    "tipo": "contexto",
+    "prio": 90,
+    "base": [
+     4,
+     1,
+     2,
+     3
+    ],
+    "larga": [
+     4,
+     1,
+     3,
+     3
+    ]
+   }
+  ]
+ },
+ "perfil": {
+  "id": "perfil",
+  "nome": "Discord",
+  "tipo": "perfil",
+  "rows": 3,
+  "cols": 5,
+  "keys": [
+   {
+    "index": 0,
+    "title": "Microfone",
+    "icon": "mic_on",
+    "actionId": "discord:toggle_mute",
+    "sw": "mic"
+   },
+   {
+    "index": 1,
+    "title": "Surdo",
+    "icon": "headphone",
+    "actionId": "discord:toggle_deafen",
+    "sw": "surdo"
+   },
+   {
+    "index": 2,
+    "title": "Falar",
+    "icon": "ptt",
+    "actionId": "discord:ptt",
+    "sw": "falar"
+   },
+   {
+    "index": 3,
+    "title": "Discord",
+    "icon": "discord",
+    "actionId": "discord:open"
+   },
+   {
+    "index": 4,
+    "title": ""
+   },
+   {
+    "index": 5,
+    "title": "Busca rápida",
+    "icon": "grid",
+    "actionId": "discord:quick_switcher"
+   },
+   {
+    "index": 6,
+    "title": "Caixa de entrada",
+    "icon": "bell",
+    "actionId": "discord:inbox"
+   },
+   {
+    "index": 7,
+    "title": "Canal anterior",
+    "icon": "prev",
+    "actionId": "discord:prev_channel"
+   },
+   {
+    "index": 8,
+    "title": "Próximo canal",
+    "icon": "next",
+    "actionId": "discord:next_channel"
+   },
+   {
+    "index": 9,
+    "title": "Marcar lido",
+    "icon": "chat",
+    "actionId": "discord:mark_read"
+   },
+   {
+    "index": 10,
+    "title": "Volume +",
+    "icon": "vol_up",
+    "actionId": "media:vol_up"
+   },
+   {
+    "index": 11,
+    "title": "Volume −",
+    "icon": "vol_down",
+    "actionId": "media:vol_down"
+   },
+   {
+    "index": 12,
+    "title": "Mudo do PC",
+    "icon": "volume_mute",
+    "actionId": "media:mute"
+   },
+   {
+    "index": 13,
+    "title": "Tocar / pausar",
+    "icon": "pause",
+    "actionId": "media:play_pause",
+    "sw": "pause"
+   },
+   {
+    "index": 14,
+    "title": "Principal",
+    "icon": "home",
+    "actionId": "switch:default"
+   }
+  ]
+ }
+}

@@ -1,0 +1,2748 @@
+/* ==========================================================================
+   MatDeck - visão do tablet (/)
+   Só a grade: HUD opcional acima, indicador de conexão no canto e uma folha
+   mínima de opções (tema, fonte, tela cheia). Toda a configuração vive em /manage.
+   Tokens compartilhados com o app Android: manter os valores de :root.
+   ========================================================================== */
+
+:root {
+    color-scheme: dark;
+
+    /* Tokens compartilhados (mesmos valores no app Android) */
+    --bg: #0B0C10;
+    --surface: #15171E;
+    --surface-2: #1B1E27;
+    --border: #262A36;
+    --text: #E6E8EF;
+    --muted: #8B90A0;
+    --accent: #4F8CFF;
+    --success: #22C55E;
+    --danger: #EF4444;
+    --warn: #F59E0B;
+    --radius: 12px;
+
+    /* Derivados (somente web) */
+    --accent-soft: rgba(79, 140, 255, 0.14);
+    --accent-strong: #3B7BF0;
+    --success-soft: rgba(34, 197, 94, 0.14);
+    --danger-soft: rgba(239, 68, 68, 0.14);
+    --warn-soft: rgba(245, 158, 11, 0.14);
+    --border-hover: #3A3F4F;
+    --faint: #5C6172;
+    --on-accent: #FFFFFF;
+    --poke-bg: #1A2236;
+
+    --radius-sm: 8px;
+    --radius-xs: 6px;
+
+    --space-1: 4px;
+    --space-2: 8px;
+    --space-3: 12px;
+    --space-4: 16px;
+    --space-5: 20px;
+    --space-6: 24px;
+
+    --dur-fast: 80ms;
+    --dur-base: 160ms;
+    --dur-slow: 240ms;
+    --ease: cubic-bezier(0.2, 0, 0, 1);
+
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Noto Sans Mono", "DejaVu Sans Mono", monospace;
+
+    --focus-ring: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent);
+    --shadow-modal: 0 24px 48px rgba(0, 0, 0, 0.55);
+
+    /* Escala da fonte das teclas (P/M/G via data-font no <html>) */
+    --key-font-scale: 1;
+}
+
+/* ==========================================================================
+   Pele das teclas (V2): tokens --k-* por tema, separados dos da V1 acima. Valem para as teclas e o que há dentro delas,
+   para o papel de parede atrás do palco e para a faixa de pé. A folha de opções, os avisos, o HUD e os cartões continuam
+   com os tokens escuros da V1 em todos os temas. O tema é o data-tema do <html> (pré-pintura do index.html e applyTema
+   do app.js); sem ele, vale a noite. Cores da prévia 1 (NOTES, "Cores por tema"); o papel de parede é o da Mesa.
+   Além dos nomes da tabela: --k-track (trilho de fader e de barra), --k-fill (a parte cheia do fader, a linha "volume"
+   da prévia), --k-lit-border, --k-lit-text-2 e --k-lit-track (o que há dentro da tecla acesa) e --k-wall-color (a cor
+   chapada embaixo do papel de parede)
+   ========================================================================== */
+:root,
+[data-tema="noite"] {
+    --k-text: rgba(255, 255, 255, 0.96);
+    --k-text-2: rgba(255, 255, 255, 0.62);
+    --k-glass: rgba(255, 255, 255, 0.08);
+    --k-glass-border: rgba(255, 255, 255, 0.14);
+    --k-glass-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 2px 8px rgba(6, 8, 32, 0.22);
+    --k-track: rgba(255, 255, 255, 0.2);
+    --k-fill: rgba(255, 255, 255, 0.92);
+    --k-lit-bg: #fff;
+    --k-lit-border: #fff;
+    --k-lit-text: #17203a;
+    --k-lit-text-2: rgba(23, 32, 58, 0.66);
+    --k-lit-track: rgba(23, 32, 58, 0.12);
+    --k-lit-shadow: 0 3px 12px rgba(10, 14, 40, 0.2);
+    --k-mute-bg: #DC2626;
+    --k-mute-text: #fff;
+    --k-alert: #ffb340;
+    --k-alert-crit: #ff6b5e;
+    --k-wall-color: #1a1f5a;
+    --k-wall: radial-gradient(ellipse at 12% 8%, rgba(112, 96, 236, 0.55) 0%, rgba(112, 96, 236, 0) 55%),
+        radial-gradient(ellipse at 92% 100%, rgba(38, 148, 178, 0.42) 0%, rgba(38, 148, 178, 0) 55%),
+        linear-gradient(155deg, #161c52 0%, #1d2266 48%, #2c2163 100%);
+}
+
+/* Dia: vidro branco fosco sobre o papel de parede claro; a 1ª camada escurece 5% os 40 px de cima (barra de status) */
+[data-tema="dia"] {
+    --k-text: #17203a;
+    --k-text-2: rgba(23, 32, 58, 0.76);
+    --k-glass: rgba(255, 255, 255, 0.18);
+    --k-glass-border: rgba(255, 255, 255, 0.55);
+    --k-glass-shadow: 0 2px 8px rgba(48, 58, 110, 0.08);
+    --k-track: rgba(23, 32, 58, 0.14);
+    --k-fill: #fff;
+    --k-lit-bg: #fff;
+    --k-lit-border: #fff;
+    --k-lit-text: #17203a;
+    --k-lit-text-2: rgba(23, 32, 58, 0.66);
+    --k-lit-track: rgba(23, 32, 58, 0.12);
+    --k-lit-shadow: 0 6px 18px rgba(48, 58, 110, 0.26);
+    --k-mute-bg: #DC2626;
+    --k-mute-text: #fff;
+    --k-alert: #833900;
+    --k-alert-crit: #a51f14;
+    --k-wall-color: #b7b4e4;
+    --k-wall: linear-gradient(180deg, rgba(23, 32, 58, 0.05) 0px, rgba(23, 32, 58, 0) 40px),
+        radial-gradient(ellipse at 10% 6%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 50%),
+        radial-gradient(ellipse at 95% 95%, rgba(240, 172, 146, 0.6) 0%, rgba(240, 172, 146, 0) 55%),
+        linear-gradient(160deg, #9fb6e6 0%, #b4abe6 52%, #dcabbf 100%);
+}
+
+/* Madrugada: fundo chapado quase preto, glifos vermelhos, nada de vidro preenchido nem sombra; aceso e mudo são
+   preenchimentos escuros com o glifo claro */
+[data-tema="madrugada"] {
+    --k-text: #b8322a;
+    --k-text-2: #a3261c;
+    --k-glass: transparent;
+    --k-glass-border: rgba(168, 38, 28, 0.24);
+    --k-glass-shadow: none;
+    --k-track: rgba(168, 38, 28, 0.26);
+    --k-fill: #4f0e09;
+    --k-lit-bg: #4f0e09;
+    --k-lit-border: #5e130c;
+    --k-lit-text: #e8503f;
+    --k-lit-text-2: #c23b2f;
+    --k-lit-track: rgba(232, 80, 63, 0.22);
+    --k-lit-shadow: none;
+    --k-mute-bg: #7a170e;
+    --k-mute-text: #ff6a55;
+    --k-alert: #ff4636;
+    --k-alert-crit: #ff4636;
+    --k-wall-color: #0a0000;
+    --k-wall: none;
+}
+
+/* Papel de parede por face: o app.js grava data-papel no <html> (applyWall) com o da secção à mostra: indigo (Mesa), capa
+   (Tocando), petroleo (Sistema), liso ou perfil. O índigo e o do Perfil são o papel dos tokens acima (sem regra aqui). Os
+   outros redefinem --k-wall-color e --k-wall no body, só na noite e no dia (cores da prévia, NOTES, "Papéis de parede"; no dia
+   a 1ª camada escurece 5% os 40 px de cima). A madrugada fica de fora de propósito: o chapado #0a0000 é do tema, igual em todas.
+   O liso é só a cor chapada do Perfil. A cor do topo de cada um é a do <meta name="theme-color"> (WALL_THEME_COLOR). */
+[data-papel="petroleo"][data-tema="noite"] body {
+    --k-wall-color: #0e3a46;
+    --k-wall: radial-gradient(ellipse at 85% 6%, rgba(46, 176, 168, 0.4) 0%, rgba(46, 176, 168, 0) 55%),
+        radial-gradient(ellipse at 6% 100%, rgba(52, 92, 186, 0.42) 0%, rgba(52, 92, 186, 0) 60%),
+        linear-gradient(160deg, #0b3340 0%, #0f4550 50%, #15335a 100%);
+}
+
+[data-papel="petroleo"][data-tema="dia"] body {
+    --k-wall-color: #a9c6d6;
+    --k-wall: linear-gradient(180deg, rgba(23, 32, 58, 0.05) 0px, rgba(23, 32, 58, 0) 40px),
+        radial-gradient(ellipse at 88% 4%, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 50%),
+        radial-gradient(ellipse at 4% 100%, rgba(124, 172, 224, 0.6) 0%, rgba(124, 172, 224, 0) 60%),
+        linear-gradient(160deg, #98cfc6 0%, #a6c7dc 55%, #b9b6e4 100%);
+}
+
+[data-papel="capa"][data-tema="noite"] body {
+    --k-wall-color: #23345e;
+    --k-wall: radial-gradient(ellipse at 52% -8%, rgba(242, 140, 108, 0.55) 0%, rgba(242, 140, 108, 0) 52%),
+        radial-gradient(ellipse at 0% 100%, rgba(196, 98, 120, 0.45) 0%, rgba(196, 98, 120, 0) 50%),
+        radial-gradient(ellipse at 100% 100%, rgba(30, 140, 150, 0.6) 0%, rgba(30, 140, 150, 0) 60%),
+        linear-gradient(150deg, #22355f 0%, #1f3a63 45%, #2b3560 100%);
+}
+
+[data-papel="capa"][data-tema="dia"] body {
+    --k-wall-color: #e0bcb0;
+    --k-wall: linear-gradient(180deg, rgba(23, 32, 58, 0.05) 0px, rgba(23, 32, 58, 0) 40px),
+        radial-gradient(ellipse at 22% 38%, rgba(246, 156, 118, 0.6) 0%, rgba(246, 156, 118, 0) 55%),
+        radial-gradient(ellipse at 90% 92%, rgba(100, 176, 184, 0.6) 0%, rgba(100, 176, 184, 0) 60%),
+        linear-gradient(150deg, #ecc3ad 0%, #e0b8b8 50%, #a9cfd3 100%);
+}
+
+[data-papel="liso"][data-tema="noite"] body,
+[data-papel="liso"][data-tema="dia"] body {
+    --k-wall: none;
+}
+
+:root[data-font="s"] { --key-font-scale: 0.85; }
+:root[data-font="l"] { --key-font-scale: 1.25; }
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+}
+
+/* O papel de parede do tema fica no fundo do body (atrás do palco, que não se move com o trilho) */
+body {
+    background-color: var(--k-wall-color);
+    background-image: var(--k-wall);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Adwaita Sans", "Inter", "Helvetica Neue", sans-serif;
+    font-size: 14px;
+    line-height: 1.45;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color var(--dur-slow) var(--ease), color var(--dur-slow) var(--ease);
+}
+
+button {
+    font-family: inherit;
+    font-size: inherit;
+    color: inherit;
+    cursor: pointer;
+    background: none;
+    border: 0;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+}
+
+/* Sem anel de foco do navegador após o toque: o Safari 9 não entende :focus-visible e deixaria o
+   contorno branco do sistema na tecla tocada. O anel por teclado continua pelo box-shadow acima. */
+.deck-key:focus,
+.key-auto-btn:focus,
+.key-media-btn:focus,
+.key-transport-btn:focus,
+.deck-ring:focus,
+.deck-profile-name:focus,
+.profile-item:focus,
+.sheet-btn:focus,
+.segmented button:focus {
+    outline: none;
+}
+
+.ico {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+    vertical-align: -3px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.mono {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+/* ==========================================================================
+   Contêiner: o palco ocupa a tela toda. As margens, o vão e as áreas seguras vêm do motor (layout.js), que dá a
+   cada tecla e ao HUD o retângulo em px no referencial do palco (#deck-grid-wrap)
+   ========================================================================== */
+.deck-container {
+    position: relative;
+    /* 100vh em navegadores móveis inclui a área da barra de endereço e corta a última linha;
+       --app-h é definido pelo app.js a partir de window.innerHeight (dvh como fallback moderno). */
+    height: 100vh;
+    height: var(--app-h, 100vh);
+    min-height: 0;
+    padding: 0;
+}
+/* Reserva moderna (dvh) só onde existe: no Safari 9, var(--app-h, 100dvh) anularia o 100vh quando --app-h ainda
+   não foi gravado, e o contêiner ficaria sem altura */
+@supports (height: 100dvh) {
+    .deck-container { height: var(--app-h, 100dvh); }
+}
+
+/* ==========================================================================
+   HUD de hardware (compacto, só quando o perfil pede, nas telas de tablet). O app.js põe left/top/right nas margens
+   do motor e reserva a altura dele no topo da grade
+   ========================================================================== */
+.hardware-hud {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-2);
+    position: absolute;
+    z-index: 2;
+}
+
+/* Fora da página Perfil o HUD sai de cena sem sair do layout: a altura dele continua reservada no topo do Perfil */
+.hardware-hud.is-away {
+    visibility: hidden;
+    pointer-events: none;
+}
+
+.stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 5px 10px 6px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: relative;
+    overflow: hidden;
+    transition: opacity var(--dur-slow) var(--ease);
+}
+
+.stat-card.is-unavailable {
+    opacity: 0.4;
+}
+
+.stat-content {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    min-width: 0;
+}
+
+.stat-name {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    min-width: 36px;
+}
+
+.stat-value {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+}
+
+.stat-sub {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    margin-left: auto;
+}
+
+.stat-sub.is-unknown {
+    color: var(--faint);
+}
+
+.stat-sub.is-hot {
+    color: var(--danger);
+}
+
+.stat-bar {
+    width: 100%;
+    height: 2px;
+    background: var(--border);
+    border-radius: 1px;
+    overflow: hidden;
+}
+
+.stat-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--accent);
+    transition: width var(--dur-slow) ease, background-color var(--dur-slow) ease;
+}
+
+.stat-bar-fill.is-hot {
+    background: var(--danger);
+}
+
+/* ==========================================================================
+   Palco e teclas: sem CSS Grid. O palco (#deck-grid-wrap) é medido pelo app.js; cada tecla fica em
+   position:absolute com left/top/width/height em px do motor. A grade é um trilho: a página N fica N larguras à
+   direita, fora do palco (overflow hidden)
+   ========================================================================== */
+.deck-grid-wrap {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    touch-action: none; /* deslize horizontal: página de continuação e, além dela, perfil */
+}
+
+.deck-grid {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    transition: opacity var(--dur-slow) var(--ease);
+}
+
+body.is-offline .deck-grid {
+    opacity: 0.35;
+}
+
+/* Faces (Mesa, Tocando, Sistema): cada uma é uma secção do trilho, irmã do #deck-grid. O app.js grava o left de cada
+   contêiner (a distância em larguras do palco até a secção à mostra) e o retângulo de cada bloco, em px, como nas teclas */
+.face-rail {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    transition: opacity var(--dur-slow) var(--ease);
+}
+
+body.is-offline .face-rail {
+    opacity: 0.35;
+}
+
+/* Bloco de face: o vidro da tecla, sem o recheio de ícone e título dela; o miolo vem do faces.js (server/web/faces.js,
+   porta dos desenhos da prévia aprovada). O nó leva as classes do bloco (glass/bare, f-<face>, cel, folga) e os
+   descendentes usam só px e os tokens --k-*, que já seguem o tema. Nada de clamp, gap nem var() dentro de calc(): o
+   iPad 2 e o Chrome 81 leem tudo isto. */
+.deck-key.face-block {
+    display: block;
+    padding: 0;
+}
+
+/* Sem vidro (hora, capa, anterior, próxima, Contexto): só o miolo, sem fundo, borda nem sombra */
+.deck-key.face-block.bare {
+    background-color: transparent;
+    background-image: none;
+    border-color: transparent;
+    box-shadow: none;
+}
+
+.deck-key.face-block.capa,
+.deck-key.face-block.ctx {
+    overflow: visible;
+}
+
+.face-block .in { position: absolute; left: 18px; right: 18px; top: 16px; bottom: 16px; }
+.face-block .pe { position: absolute; left: 0; right: 0; bottom: 0; }
+.face-block .fx { display: flex; align-items: center; }
+.face-block .fx-b { display: flex; align-items: baseline; }
+.face-block .grow { flex: 1 1 auto; min-width: 0; }
+.face-block .nos { flex: 0 0 auto; }
+.face-block .ell { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.face-block .tn { font-feature-settings: "tnum"; }
+.face-block .w6 { font-weight: 600; }
+.face-block .sec { color: var(--k-text-2); }
+.face-block .hot { color: var(--k-alert); }
+.face-block .crit { color: var(--k-alert-crit); }
+.face-block .rule { height: 1px; background: var(--k-track); }
+[data-tema="madrugada"] .face-block .opt { display: none; }
+
+/* Escala tipográfica: no máximo 4 tamanhos por face, nada abaixo de 15 px (13 no celular) */
+.face-block.f-mesa .t-xl { font-size: 192px; line-height: 0.86; letter-spacing: -4px; }
+.face-block.f-mesa .t-l { font-size: 30px; line-height: 1.1; }
+.face-block.f-mesa .t-m { font-size: 18px; line-height: 1.25; }
+.face-block.f-mesa .t-s { font-size: 15px; line-height: 1.3; }
+.face-block.f-tocando .t-xl { font-size: 46px; line-height: 1.05; letter-spacing: -0.5px; }
+.face-block.f-tocando .t-l { font-size: 28px; line-height: 1.15; }
+.face-block.f-tocando .t-m { font-size: 18px; line-height: 1.25; }
+.face-block.f-tocando .t-s { font-size: 15px; line-height: 1.3; }
+.face-block.f-sistema .t-xl { font-size: 72px; line-height: 0.95; letter-spacing: -1.5px; }
+.face-block.f-sistema .t-l { font-size: 30px; line-height: 1.1; }
+.face-block.f-sistema .t-m { font-size: 18px; line-height: 1.25; }
+.face-block.f-sistema .t-s { font-size: 15px; line-height: 1.3; }
+
+/* Ícone da tecla: PNG em máscara, tingido pela cor do texto; os glifos da mídia (.i-*) são SVG embutidos, para a tecla
+   que não traz o ícone dela */
+.face-block .ic {
+    display: block;
+    background-color: currentColor;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+}
+.face-block .ic.sm { width: 20px; height: 20px; margin-right: 8px; flex: 0 0 auto; }
+.face-block .i-prev { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 5v14L8.5 12zM6 5h2.5v14H6z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M19 5v14L8.5 12zM6 5h2.5v14H6z'/%3E%3C/svg%3E"); }
+.face-block .i-next { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 5v14l10.5-7zM15.5 5H18v14h-2.5z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 5v14l10.5-7zM15.5 5H18v14h-2.5z'/%3E%3C/svg%3E"); }
+.face-block .i-play { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4.5v15l13-7.5z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M7 4.5v15l13-7.5z'/%3E%3C/svg%3E"); }
+.face-block .i-pause { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 4.5h4v15H6zM14 4.5h4v15h-4z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 4.5h4v15H6zM14 4.5h4v15h-4z'/%3E%3C/svg%3E"); }
+.face-block .i-volume { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9zM15 8.5a5 5 0 0 1 0 7l1.4 1.4a7 7 0 0 0 0-9.8z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 9v6h4l5 4V5L7 9zM15 8.5a5 5 0 0 1 0 7l1.4 1.4a7 7 0 0 0 0-9.8z'/%3E%3C/svg%3E"); }
+.face-block .i-claude { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2 7.2L21.2 11l-7.2 2L12 20.2 10 13 2.8 11 10 9z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l2 7.2L21.2 11l-7.2 2L12 20.2 10 13 2.8 11 10 9z'/%3E%3C/svg%3E"); }
+.face-block .i-sala { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0 1 16 0z'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0 1 16 0z'/%3E%3C/svg%3E"); }
+.face-block .i-cpu { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Crect x='6' y='6' width='12' height='12' rx='2'/%3E%3Cpath d='M9 2.5v3.5M15 2.5v3.5M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5'/%3E%3C/g%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Crect x='6' y='6' width='12' height='12' rx='2'/%3E%3Cpath d='M9 2.5v3.5M15 2.5v3.5M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5'/%3E%3C/g%3E%3C/svg%3E"); }
+.face-block .i-mic { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='9' y='3' width='6' height='11' rx='3'/%3E%3Cpath d='M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect x='9' y='3' width='6' height='11' rx='3'/%3E%3Cpath d='M6 11a6 6 0 0 0 12 0M12 17v4M9 21h6' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+.face-block .i-mic-off { -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M15 9.5V6a3 3 0 0 0-5.7-1.3M9 10v1a3 3 0 0 0 4.5 2.6M6 11a6 6 0 0 0 9.5 4.9M18 11a6 6 0 0 1-.6 2.6M12 17v4M9 21h6M4 4l16 16'/%3E%3C/g%3E%3C/svg%3E"); mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M15 9.5V6a3 3 0 0 0-5.7-1.3M9 10v1a3 3 0 0 0 4.5 2.6M6 11a6 6 0 0 0 9.5 4.9M18 11a6 6 0 0 1-.6 2.6M12 17v4M9 21h6M4 4l16 16'/%3E%3C/g%3E%3C/svg%3E"); }
+
+/* Ligado acende: bloco inteiro branco com o texto escuro (na madrugada, preenchimento escuro com o glifo claro); o glifo
+   leva a cor do grupo. Falar acende enquanto o dedo segura (o app.js passa held ao faces.js) */
+.deck-key.face-block.lit:not(.mute) {
+    --k-text: var(--k-lit-text);
+    --k-text-2: var(--k-lit-text-2);
+    --k-track: var(--k-lit-track);
+    background-color: var(--k-lit-bg);
+    background-image: none;
+    border-color: var(--k-lit-border);
+    box-shadow: var(--k-lit-shadow);
+}
+
+.face-block.lit.g-discord .ic { background-color: #5b57d9; }
+.face-block.lit.g-midia .ic, .face-block .lit.g-midia .ic { background-color: #ee5466; }
+[data-tema="madrugada"] .face-block.lit .ic, [data-tema="madrugada"] .face-block .lit .ic { background-color: var(--k-lit-text); }
+
+/* Vidro e aceso de um elemento de dentro do bloco (a cápsula do círculo de tocar/pausar do celular) */
+.face-block .glass {
+    background-color: var(--k-glass);
+    border: 1px solid var(--k-glass-border);
+    box-shadow: var(--k-glass-shadow);
+}
+
+.face-block .glass.lit {
+    --k-text: var(--k-lit-text);
+    --k-text-2: var(--k-lit-text-2);
+    --k-track: var(--k-lit-track);
+    background-color: var(--k-lit-bg);
+    border-color: var(--k-lit-border);
+    color: var(--k-lit-text);
+    box-shadow: var(--k-lit-shadow);
+}
+
+/* Exceção única: microfone mudo = bloco inteiro vermelho, o mesmo #DC2626 de "mutado" da V1 */
+.deck-key.face-block.mute {
+    --k-text: var(--k-mute-text);
+    --k-text-2: var(--k-mute-text);
+    background-color: #DC2626;
+    background-image: none;
+    border-color: #DC2626;
+    box-shadow: 0 3px 12px rgba(120, 10, 20, 0.28);
+}
+
+[data-tema="madrugada"] .deck-key.face-block.mute {
+    background-color: var(--k-mute-bg);
+    border-color: var(--k-mute-bg);
+    box-shadow: none;
+}
+
+.face-block.mute .sec { font-weight: 500; }
+
+/* Controles (estilo tecla do app Casa): símbolo em cima, nome e estado embaixo */
+.face-block.ctl .ic { position: absolute; left: 18px; top: 18px; width: 34px; height: 34px; }
+.face-block .lb { position: absolute; left: 18px; right: 12px; bottom: 15px; }
+.face-block .lb div { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.face-block.ctl.tecla .lb .t-m { white-space: normal; max-height: 2.5em; text-overflow: clip; }
+.face-block.ctl.apertado .lb .t-m { font-size: 15px; }
+/* controle estreito (1x1 do celular): símbolo e nome centrados */
+.face-block.ctl.estreito .ic { left: 50%; margin-left: -14px; top: 14px; width: 28px; height: 28px; }
+.face-block.ctl.estreito .lb { left: 4px; right: 4px; bottom: 9px; text-align: center; }
+.face-block.ctl.estreito .est { display: none; }
+/* controle largo (2x1 do celular deitado): símbolo à esquerda, nome e estado ao lado */
+.face-block.ctl.largo .ic { left: 16px; top: 50%; margin-top: -14px; width: 28px; height: 28px; }
+.face-block.ctl.largo .lb { left: 58px; right: 10px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+.face-block.ctl.baixa .ic { top: 8px; width: 22px; height: 22px; }
+.face-block.ctl.baixa.estreito .ic { margin-left: -11px; }
+.face-block.ctl.baixa .lb { bottom: 6px; }
+.face-block.ctl.baixa .lb .t-m { font-size: 15px; line-height: 1.15; max-height: 2.3em; }
+.face-block.ctl.baixa .est { display: none; }
+
+/* Hora (âncora, sem vidro) */
+.face-block.hora .in { left: 6px; right: 6px; }
+.face-block.hora .in.alto { align-items: flex-start; padding-top: 4px; }
+.face-block.hora .hh { font-weight: 200; white-space: nowrap; }
+.face-block.hora .hd { white-space: nowrap; }
+.face-block.f-mesa.hora .hh { margin-left: -8px; }
+.face-block.f-mesa.hora .hd { margin-top: 16px; font-weight: 400; }
+.face-block.f-tocando.hora .hh, .face-block.f-sistema.hora .hh { margin-left: -3px; }
+.face-block.f-tocando.hora .hd, .face-block.f-sistema.hora .hd { margin-top: 6px; }
+
+/* "Agora" da Mesa: capa, título e progresso em cima; anterior, tocar/pausar e próxima dentro do mesmo vidro */
+.face-block .zona { position: absolute; }
+.face-block .cv { position: absolute; border-radius: 14px; overflow: hidden; }
+.face-block .tx { position: absolute; }
+.face-block .pg { position: absolute; }
+.face-block .solto { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; }
+.face-block.solto { color: var(--k-text); }
+.face-block.solto .ic { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+.face-block .key {
+    position: absolute; left: 50%; top: 50%; width: 96px; height: 96px; margin: -48px 0 0 -48px; border-radius: 24px;
+    box-sizing: border-box; border: 1px solid rgba(255, 255, 255, 0.14); background-color: rgba(255, 255, 255, 0.10);
+}
+[data-tema="dia"] .face-block .key { background-color: rgba(255, 255, 255, 0.30); border-color: rgba(255, 255, 255, 0.60); }
+[data-tema="madrugada"] .face-block .key { background-color: transparent; border-color: rgba(168, 38, 28, 0.30); }
+.face-block .key .ic { position: absolute; left: 50%; top: 50%; width: 40px; height: 40px; margin: -20px 0 0 -20px; }
+.face-block .key.mini .ic { width: 28px; height: 28px; margin: -14px 0 0 -14px; }
+.face-block .key.lit { background-color: var(--k-lit-bg); border-color: var(--k-lit-border); color: var(--k-lit-text); box-shadow: var(--k-lit-shadow); }
+.face-block .key.lit.g-midia .ic { background-color: #ee5466; }
+[data-tema="madrugada"] .face-block .key.lit .ic { background-color: var(--k-lit-text); }
+.face-block .prog { position: relative; height: 5px; border-radius: 3px; overflow: hidden; }
+.face-block .prog i { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; }
+.face-block .track { background: var(--k-track); }
+.face-block .fill { background: var(--k-text); }
+.face-block .times { margin-top: 6px; }
+
+/* Capa: a imagem do player, ou um degradê abstrato em CSS (nunca uma capa real) */
+.face-block .cover {
+    position: absolute; left: 0; top: 0; right: 0; bottom: 0; overflow: hidden; background-color: #1b4f70;
+    background-image: linear-gradient(180deg, #f8cd96 0%, #f39a73 30%, #c96a7a 50%, #6a5a8e 58%, #1f6f84 60%, #154866 100%);
+    background-size: cover; background-position: center;
+}
+.face-block .cover .sun { position: absolute; left: 50%; top: 26%; width: 36%; height: 36%; margin-left: -18%; border-radius: 50%; background-image: radial-gradient(circle, #fff6e2 0%, #ffe0b0 50%, rgba(255, 210, 160, 0) 71%); }
+.face-block .cover .wv { position: absolute; left: -30%; width: 160%; border-radius: 50%; }
+.face-block .cover .w1 { top: 57%; height: 30%; background: #23808f; }
+.face-block .cover .w2 { top: 66%; height: 34%; left: -10%; background: #1a6680; }
+.face-block .cover .w3 { top: 76%; height: 40%; left: -40%; background: #12476a; }
+[data-tema="madrugada"] .face-block .cover { background-image: linear-gradient(180deg, #4a0a06 0%, #340604 45%, #200302 60%, #140101 100%); }
+[data-tema="madrugada"] .face-block .cover .sun { background-image: radial-gradient(circle, #8e1f16 0%, #681710 50%, rgba(104, 23, 16, 0) 71%); }
+[data-tema="madrugada"] .face-block .cover .w1 { background: #280403; }
+[data-tema="madrugada"] .face-block .cover .w2 { background: #1e0302; }
+[data-tema="madrugada"] .face-block .cover .w3 { background: #140101; }
+.face-block .capa-q { position: absolute; border-radius: 34px; overflow: hidden; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.30); }
+[data-tema="dia"] .face-block .capa-q { box-shadow: 0 10px 28px rgba(90, 60, 70, 0.25); }
+[data-tema="madrugada"] .face-block .capa-q { box-shadow: none; }
+
+/* Tocar/pausar em cápsula (e o círculo da tecla 1x1 do celular); a faixa tem a margem da hora */
+.face-block.cap .ic { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+.face-block.pausa-c { overflow: visible; }
+.face-block .pausa-c .cap, .face-block.pausa-c .cap { position: absolute; box-sizing: border-box; }
+.face-block.pausa-c .cap .ic { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; }
+.face-block.faixa .in { left: 6px; right: 6px; }
+
+/* Volume, como o controle da Central de Controle: a parte cheia é opaca e sem traço, com o glifo escuro dentro dela */
+.face-block.vol .vfill { position: absolute; left: 0; top: 0; bottom: 0; background: rgba(255, 255, 255, 0.92); }
+[data-tema="dia"] .face-block.vol .vfill { background: #fff; }
+[data-tema="madrugada"] .face-block.vol .vfill { background: #4f0e09; }
+.face-block.vol .ic { position: absolute; left: 22px; top: 50%; width: 32px; height: 32px; margin-top: -16px; }
+.face-block.vol .vnum { position: absolute; right: 22px; top: 50%; margin-top: -12px; }
+.face-block.vol .sobre { color: #17203a; }
+.face-block.vol .ic.sobre { background-color: #17203a; }
+[data-tema="madrugada"] .face-block.vol .sobre { color: #e8503f; }
+[data-tema="madrugada"] .face-block.vol .ic.sobre { background-color: #e8503f; }
+.face-block.vol.curto .vnum { display: none; }
+
+/* Sessões do Claude Code */
+.face-block.ses .hd, .face-block.big .hd { height: 22px; }
+.face-block.ses .r { position: relative; }
+.face-block .dot { width: 8px; height: 8px; border-radius: 4px; margin-right: 10px; }
+.face-block .dot.on { background: var(--k-text); }
+.face-block .dot.off { background: transparent; border: 1.5px solid currentColor; box-sizing: border-box; opacity: 0.45; }
+
+/* Números e barras */
+.face-block .num { font-weight: 300; }
+.face-block .unit { font-weight: 400; margin-left: 3px; }
+.face-block .bars i { display: block; height: 6px; border-radius: 3px; margin-top: 8px; position: relative; overflow: hidden; }
+.face-block .bars i b { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 3px; }
+
+/* Gráficos (SVG, janela fixa de 60 s): só a linha, neutra; o trecho acima da referência ganha cor e área */
+.face-block .chart { display: block; overflow: visible; }
+.face-block .chart .ln { fill: none; stroke: currentColor; stroke-width: 2; stroke-opacity: 0.7; stroke-linejoin: round; stroke-linecap: round; }
+.face-block .chart .rf { stroke: currentColor; stroke-opacity: 0.55; stroke-width: 1; stroke-dasharray: 3 4; }
+.face-block .chart .lnh { fill: none; stroke: var(--k-alert); stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+.face-block .chart .arh { fill: var(--k-alert); fill-opacity: 0.22; stroke: none; }
+[data-tema="madrugada"] .face-block .num.hot, [data-tema="madrugada"] .face-block .num.crit { font-weight: 400; }
+[data-tema="madrugada"] .deck-key.face-block.quente {
+    --k-text: var(--k-lit-text);
+    --k-text-2: var(--k-lit-text-2);
+    background-color: var(--k-lit-bg);
+    border-color: var(--k-lit-border);
+}
+.face-block.big .ch { position: absolute; left: 0; right: 0; bottom: 0; }
+.face-block.big .ch > svg { display: block; }
+.face-block.ia .lista { position: absolute; left: 0; right: 0; top: 34px; bottom: 0; }
+.face-block.ia .lista.alta { display: flex; flex-direction: column; justify-content: space-around; }
+
+/* Escala própria do celular (em pé, deitado e deitado baixo): nada abaixo de 12 px, rótulo principal a partir de 15 px */
+.face-block.cel .t-l { font-size: 22px; line-height: 1.12; }
+.face-block.cel .t-m { font-size: 16px; line-height: 1.25; }
+.face-block.cel .t-s { font-size: 13px; line-height: 1.3; }
+.face-block.cel.f-tocando .t-xl { font-size: 26px; line-height: 1.1; letter-spacing: -0.3px; }
+.face-block.cel.f-sistema .t-xl { font-size: 44px; line-height: 0.95; letter-spacing: -1px; }
+.face-block.cel .in { left: 12px; right: 12px; top: 10px; bottom: 10px; }
+.face-block.cel.hora .in { left: 4px; right: 4px; top: 6px; bottom: 6px; }
+.face-block.cel.f-mesa.hora .hh { margin-left: -4px; }
+.face-block.cel.f-mesa.hora .hd { margin-top: 10px; }
+.face-block.cel.f-tocando.hora .hh, .face-block.cel.f-sistema.hora .hh { margin-left: -2px; line-height: 1; }
+.face-block.cel.f-tocando.hora .hd, .face-block.cel.f-sistema.hora .hd { margin-top: 4px; }
+.face-block.cel .ic.sm { width: 16px; height: 16px; margin-right: 6px; }
+.face-block.cel.ctl .ic { left: 12px; top: 12px; width: 26px; height: 26px; }
+.face-block.cel.ctl.estreito .ic { left: 50%; margin-left: -14px; top: 14px; width: 28px; height: 28px; }
+.face-block.cel.ctl.largo .ic { left: 16px; top: 50%; margin-top: -14px; width: 28px; height: 28px; }
+.face-block.cel.ctl.baixa .ic { top: 8px; width: 22px; height: 22px; }
+.face-block.cel.ctl.baixa.estreito .ic { margin-left: -11px; }
+.face-block.cel .lb { left: 12px; right: 8px; bottom: 10px; }
+.face-block.cel.ctl.estreito .lb { left: 4px; right: 4px; bottom: 9px; }
+.face-block.cel.ctl.estreito.apertado .lb { left: 2px; right: 2px; }
+.face-block.cel.ctl.estreito.apertado .lb .t-m { font-size: 15px; }
+.face-block.cel.ctl.largo .lb { left: 58px; right: 10px; bottom: 0; }
+.face-block.cel.ctl.baixa .lb { bottom: 6px; }
+.face-block.cel .cv { border-radius: 10px; }
+.face-block.cel .key { border-radius: 18px; }
+.face-block.cel .key .ic { width: 30px; height: 30px; margin: -15px 0 0 -15px; }
+.face-block.cel .key.mini .ic { width: 28px; height: 28px; margin: -14px 0 0 -14px; }
+.face-block.cel .solto { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+.face-block.cel.solto .ic, .face-block.cel.cap .ic, .face-block.cel .cap .ic { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+.face-block.cel .capa-q { border-radius: 26px; }
+.face-block.cel.vol .ic { left: 16px; width: 26px; height: 26px; margin-top: -13px; }
+.face-block.cel.vol .vnum { right: 16px; margin-top: -10px; }
+.face-block.cel.ses .hd, .face-block.cel.big .hd { height: 20px; }
+.face-block.cel .dot { margin-right: 8px; }
+/* celular deitado com folga (coluna de 76 px ou mais): a escala de leitura do tablet; as linhas secundárias somem */
+.face-block.cel.folga .t-m { font-size: 18px; line-height: 1.25; }
+.face-block.cel.folga .t-s { font-size: 15px; line-height: 1.3; }
+.face-block.cel.folga .opt { display: none; }
+
+/* Contexto (context:auto): o bloco não tem vidro, as partes que o servidor manda têm (data-part), cada uma na vaga que o motor
+   dá. Os glifos ficam por conta do faces.js (.i-claude, .i-sala, .i-cpu, .i-mic, .i-mic-off) */
+.face-block .blk { position: absolute; box-sizing: border-box; overflow: hidden; }
+.face-block .w5 { font-weight: 500; }
+.face-block .ic.big { width: 30px; height: 30px; }
+.face-block.cel .ic.big { width: 24px; height: 24px; }
+.face-block .blk.ses .hd, .face-block .blk.ses1 .hd { height: 22px; }
+.face-block .blk.ses .r { position: relative; }
+.face-block.cel .blk.ses .hd { height: 20px; }
+
+/* Pedido do Claude: aceso (branco), a frase na cor de alerta legível sobre o branco; na madrugada, no vermelho do tema */
+.face-block .ped .al { color: #b45309; }
+.face-block .ped .ic.al { background-color: #b45309; }
+[data-tema="madrugada"] .face-block .ped .al { color: #ff4636; }
+[data-tema="madrugada"] .face-block .ped .ic.al { background-color: #ff4636; }
+
+/* Sala de voz: quem fala = avatar cheio; os outros = vazados; o mudo leva um selo vermelho */
+.face-block .av { position: relative; border-radius: 50%; text-align: center; font-weight: 600; box-sizing: border-box; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.22); }
+[data-tema="dia"] .face-block .av { background: transparent; border: 1.5px solid rgba(23, 32, 58, 0.24); color: rgba(23, 32, 58, 0.76); }
+[data-tema="madrugada"] .face-block .av { background: transparent; border: 1px solid rgba(168, 38, 28, 0.34); }
+.face-block .av.talk { background: #fff; border-color: #fff; color: #5b57d9; }
+[data-tema="dia"] .face-block .av.talk { box-shadow: 0 2px 8px rgba(48, 58, 110, 0.25); }
+[data-tema="madrugada"] .face-block .av.talk { background: #4f0e09; border-color: #5e130c; color: #e8503f; }
+.face-block .av .bdg { position: absolute; right: -4px; bottom: -4px; width: 22px; height: 22px; border-radius: 11px; background: #dc2626; border: 2px solid #2a2d70; box-sizing: border-box; }
+[data-tema="dia"] .face-block .av .bdg { border-color: #d9d6f0; }
+[data-tema="madrugada"] .face-block .av .bdg { background: #7a170e; border-color: #0a0000; }
+.face-block .av .bdg .ic { width: 12px; height: 12px; margin: 3px; background-color: #fff; }
+[data-tema="madrugada"] .face-block .av .bdg .ic { background-color: #ff6a55; }
+.face-block.cel .av .bdg { width: 18px; height: 18px; right: -3px; bottom: -3px; border-radius: 9px; }
+.face-block.cel .av .bdg .ic { width: 10px; height: 10px; margin: 2px; }
+
+/* Microfone como parte: o mudo é o vermelho da V1 (#DC2626), como no controle da Mesa */
+.face-block .glass.mute {
+    --k-text: var(--k-mute-text);
+    --k-text-2: var(--k-mute-text);
+    background-color: #DC2626;
+    border-color: #DC2626;
+    color: var(--k-mute-text);
+    box-shadow: 0 3px 12px rgba(120, 10, 20, 0.28);
+}
+[data-tema="madrugada"] .face-block .glass.mute { background-color: var(--k-mute-bg); border-color: var(--k-mute-bg); box-shadow: none; }
+.face-block .blk.ctl .ic { position: absolute; left: 18px; top: 18px; width: 34px; height: 34px; }
+.face-block .blk.ctl .lb { position: absolute; left: 18px; right: 12px; bottom: 15px; }
+.face-block .blk.ctl.estreito .ic { left: 50%; margin-left: -14px; top: 14px; width: 28px; height: 28px; }
+.face-block .blk.ctl.estreito .lb { left: 4px; right: 4px; bottom: 9px; text-align: center; }
+.face-block .blk.ctl.estreito .est { display: none; }
+.face-block .blk.ctl.largo .ic { left: 16px; top: 50%; margin-top: -14px; width: 28px; height: 28px; }
+.face-block .blk.ctl.largo .lb { left: 58px; right: 10px; top: 0; bottom: 0; display: flex; flex-direction: column; justify-content: center; }
+.face-block.cel .blk.ctl .ic { left: 12px; top: 12px; width: 26px; height: 26px; }
+.face-block.cel .blk.ctl .lb { left: 12px; right: 8px; bottom: 10px; }
+.face-block.cel .blk.ctl.estreito .ic { left: 50%; margin-left: -14px; top: 14px; width: 28px; height: 28px; }
+.face-block.cel .blk.ctl.estreito .lb { left: 4px; right: 4px; bottom: 9px; }
+.face-block.cel .blk.ctl.estreito.apertado .lb { left: 2px; right: 2px; }
+.face-block.cel .blk.ctl.estreito.apertado .lb .t-m { font-size: 15px; }
+.face-block.cel .blk.ctl.largo .ic { left: 16px; top: 50%; margin-top: -14px; width: 28px; height: 28px; }
+.face-block.cel .blk.ctl.largo .lb { left: 58px; right: 10px; bottom: 0; }
+
+/* CPU quente como parte: na madrugada, preenchimento escuro com o texto claro (como o bloco grande da Sistema) */
+[data-tema="madrugada"] .face-block .glass.quente {
+    --k-text: var(--k-lit-text);
+    --k-text-2: var(--k-lit-text-2);
+    background-color: var(--k-lit-bg);
+    border-color: var(--k-lit-border);
+    color: var(--k-lit-text);
+}
+
+/* Faixa de pé (o pé que o motor reserva: 40 no tablet, 32 com altura <= 600; a faixa da prévia no celular). O app.js
+   (placeFootStrip) grava left/top/width/height em px dos pontinhos, do nome do perfil e do anel de conexão.
+   Pontinhos das páginas de continuação, centralizados: só indicam a página; o caminho é o deslize */
+.deck-dots {
+    position: absolute;
+    left: 0;
+    top: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    pointer-events: none;
+}
+
+.deck-dot {
+    flex: 0 0 auto;
+    width: 8px;
+    height: 8px;
+    margin: 0 4px;
+    border-radius: 50%;
+    background: var(--k-text);
+    opacity: 0.4;
+}
+
+.deck-dot.is-current {
+    opacity: 1;
+}
+
+/* Com faces: a continuação de uma página é um ponto menor (a mesma largura de 16 px da faixa), e acende na cor do alerta
+   quando guarda um Contexto em alerta */
+.deck-dot.is-cont {
+    width: 6px;
+    height: 6px;
+    margin: 0 5px;
+}
+
+.deck-dot.is-alert {
+    background: var(--k-alert);
+    opacity: 1;
+}
+
+/* Tablet com faces (o app.js põe is-tap na faixa): cada ponto é um alvo de toque de 44 por 32. O ponto desenhado (8 px, ou
+   6 na continuação) é o miolo do botão: o padding o centraliza e o raio de 50% do fundo recortado no miolo o deixa redondo */
+.deck-dots.is-tap .deck-dot {
+    width: 44px;
+    height: 32px;
+    margin: 0;
+    padding: 12px 18px;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    background-clip: content-box;
+    pointer-events: auto;
+}
+
+.deck-dots.is-tap .deck-dot.is-cont {
+    padding: 13px 19px;
+}
+
+/* Nome do perfil ativo: à direita dos pontinhos, ou no centro sem eles. É um botão só na página Perfil de um trilho com faces
+   (o app.js põe is-tap): a faixa inteira é o alvo e abre a lista de perfis; no celular o app.js alarga o alvo, até 44 de
+   altura, pelo espaço livre acima da faixa (padding-top, com o texto na faixa; nunca cobre tecla). Fora dela é só texto,
+   sem toque. O app.js grava o line-height com a altura da faixa */
+.deck-profile-name {
+    position: absolute;
+    left: 0;
+    top: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    -webkit-appearance: none;
+    appearance: none;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--k-text-2);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: default;
+    pointer-events: none;
+}
+
+.deck-profile-name.is-beside {
+    text-align: left;
+}
+
+.deck-profile-name.is-tap {
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.deck-profile-name.is-tap:active {
+    color: var(--k-text);
+}
+
+/* Anel de conexão: o botão é a área de toque (88 de largura, 56 no celular, na altura da faixa) no canto esquerdo da
+   faixa, e abre a folha de opções. A borda esquerda transparente (que o app.js grava com a margem da grade) leva o
+   círculo de 8 px até a margem; antes do primeiro layout vale a caixa daqui. Por cima do cartão de conexão, para as
+   opções continuarem à mão fora do ar. Cor pelo estado: conectado; conectando, ou na carência de 2 s depois de uma
+   queda (reconectando); fora do ar (body.is-offline, depois da carência, estável entre as tentativas) */
+.deck-ring {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 88px;
+    height: 40px;
+    z-index: 6;
+    padding: 0;
+    border: 0 solid transparent;
+    border-left-width: 8px;
+    background: transparent;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    color: var(--k-text-2);
+    transition: color var(--dur-base) var(--ease);
+}
+
+.deck-ring::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    margin-top: -4px;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+}
+
+.deck-ring[data-state="connecting"],
+.deck-ring[data-state="offline"] {
+    color: var(--k-alert);
+}
+
+body.is-offline .deck-ring[data-state="offline"] {
+    color: var(--k-alert-crit);
+}
+
+.deck-ring[data-state="connecting"]::after {
+    animation: pulse 1.2s ease-in-out infinite;
+}
+
+.deck-ring[aria-expanded="true"]::after {
+    background: currentColor;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+}
+
+.deck-overlay {
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+    pointer-events: none;
+}
+
+.deck-overlay-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--space-5) var(--space-6);
+    max-width: 360px;
+    text-align: center;
+    box-shadow: var(--shadow-modal);
+    pointer-events: auto;
+}
+
+.deck-overlay-title {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.deck-overlay-sub {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+/* Emparelhamento por PIN (dispositivo da rede) */
+.pair-card {
+    gap: var(--space-3);
+    max-width: 400px;
+}
+
+.pair-form {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: var(--space-2);
+    width: 100%;
+    margin-top: var(--space-1);
+}
+
+.pair-input {
+    width: 150px;
+    padding: 10px 0 10px 0.45em;
+    font-family: inherit;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 0.45em;
+    text-align: center;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.pair-input:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+.pair-btn {
+    padding: 0 var(--space-4);
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    border: 1px solid var(--accent-strong);
+    border-radius: var(--radius-sm);
+}
+
+.pair-status {
+    min-height: 1.5em;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.pair-status.is-error { color: var(--danger); }
+.pair-status.is-ok { color: var(--success); }
+
+.spinner {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 2px solid var(--border);
+    border-top-color: var(--accent);
+    animation: spin 0.8s linear infinite;
+    flex: 0 0 auto;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Rótulo do deslize (nome do perfil novo) */
+.swipe-label {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(0.96);
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 10px 20px;
+    font-size: 15px;
+    font-weight: 600;
+    box-shadow: var(--shadow-modal);
+    z-index: 6;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity var(--dur-base) var(--ease), transform var(--dur-base) var(--ease);
+    max-width: 70%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.swipe-label.is-visible {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Tecla: vidro do tema (preenchimento translúcido, borda de 1 px e sombra curta), com o reflexo nos 45% de cima só na
+   noite. O raio vem do placeRect do app.js (20% do menor lado do bloco, entre 20 e 34 px); o fader alto fica pílula */
+.deck-key {
+    container-type: size;
+    background-color: var(--k-glass);
+    background-image: linear-gradient(rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 45%);
+    border: 1px solid var(--k-glass-border);
+    box-shadow: var(--k-glass-shadow);
+    color: var(--k-text);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    position: absolute;
+    padding: 10px 10px 9px;
+    cursor: pointer;
+    transition: transform var(--dur-fast) var(--ease), background-color var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease);
+    overflow: hidden;
+    touch-action: none;
+    min-height: 0;
+}
+
+[data-tema="dia"] .deck-key,
+[data-tema="madrugada"] .deck-key {
+    background-image: none;
+}
+
+/* Desfoque do vidro só nos navegadores novos: dentro do @supports e atrás de html.nova, que o app.js põe fora do
+   no-grid e do no-flex-gap (o Safari 9 do iPad 2 aceita o -webkit-backdrop-filter, e o @supports sozinho o ligaria
+   nele). Nem no aceso e no mudo, que são opacos, nem no espaço vazio; na madrugada o vidro é transparente sobre o
+   fundo chapado, e o desfoque não mostraria nada (a regra da madrugada repete os :not() para ter a especificidade
+   da regra geral e, vindo depois, vencer) */
+@supports ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+    html.nova .deck-key:not(.active-toggle):not(.key-muted):not(.key-empty):not(.bare):not(.lit):not(.mute) {
+        -webkit-backdrop-filter: blur(18px) saturate(140%);
+        backdrop-filter: blur(18px) saturate(140%);
+    }
+
+    html.nova[data-tema="dia"] .deck-key:not(.active-toggle):not(.key-muted):not(.key-empty):not(.bare):not(.lit):not(.mute) {
+        -webkit-backdrop-filter: blur(18px) saturate(160%);
+        backdrop-filter: blur(18px) saturate(160%);
+    }
+
+    html.nova[data-tema="madrugada"] .deck-key:not(.active-toggle):not(.key-muted):not(.key-empty):not(.bare):not(.lit):not(.mute) {
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+    }
+}
+
+.deck-key:focus-visible {
+    box-shadow: var(--focus-ring);
+}
+
+.deck-key.is-pressed {
+    transform: scale(0.97);
+}
+
+.deck-key.is-dragging {
+    transform: none;
+}
+
+.deck-key.key-span:not(.key-image-fill) .key-icon {
+    width: 22%;
+    height: auto;
+    aspect-ratio: 1;
+}
+
+.deck-key.key-span .key-title {
+    font-size: clamp(calc(12px * var(--key-font-scale)), 2.19vmin, 40px);
+}
+
+/* Espaço vazio do tablet deitado: só o contorno do vidro, esmaecido */
+.deck-key.key-empty {
+    cursor: default;
+    background-color: transparent;
+    background-image: none;
+    box-shadow: none;
+    opacity: 0.45;
+}
+
+.deck-key.deck-key-skeleton {
+    background-color: var(--k-glass);
+    cursor: default;
+    animation: skeleton 1.4s ease-in-out infinite;
+}
+
+@keyframes skeleton {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 0.8; }
+}
+
+/* Ligado acende: preenchimento branco com o texto escuro; na madrugada, preenchimento escuro com o glifo claro. A tecla
+   ligada ignora as cores do dono (keyColors no app.js). O texto e o trilho de dentro (título, estatística, fader,
+   badge) seguem os tokens, trocados aqui; a parte cheia do fader fica na cor do texto. O mudo vence o aceso (a tecla do
+   microfone mudo chega com os dois) */
+.deck-key.active-toggle:not(.key-muted) {
+    --k-text: var(--k-lit-text);
+    --k-text-2: var(--k-lit-text-2);
+    --k-track: var(--k-lit-track);
+    --k-fill: var(--k-lit-text);
+    background-color: var(--k-lit-bg);
+    background-image: none;
+    border-color: var(--k-lit-border);
+    box-shadow: var(--k-lit-shadow);
+}
+
+/* Pulso (ex.: "Data: falar" enquanto a Data ouve) */
+.deck-key.key-pulse {
+    animation: key-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes key-pulse {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.55); }
+    50% { box-shadow: 0 0 0 6px rgba(248, 113, 113, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .deck-key.key-pulse { animation: none; }
+}
+
+/* Mudo: a tecla inteira em vermelho, o mesmo #DC2626 de "mutado" da V1, com o texto branco; na madrugada, vermelho
+   escuro com o glifo claro (tokens --k-mute-*) */
+.deck-key.key-muted {
+    --k-text: var(--k-mute-text);
+    --k-text-2: var(--k-mute-text);
+    --k-fill: var(--k-mute-text);
+    background-color: #DC2626;
+    background-image: none;
+    border-color: #DC2626;
+    box-shadow: 0 3px 12px rgba(120, 10, 20, 0.28);
+}
+
+[data-tema="madrugada"] .deck-key.key-muted {
+    background-color: var(--k-mute-bg);
+    border-color: var(--k-mute-bg);
+    box-shadow: none;
+}
+
+.deck-key.key-muted .key-title {
+    font-weight: 600;
+}
+
+.deck-key.key-muted .key-badge {
+    background-color: var(--k-mute-text);
+    border-color: var(--k-mute-text);
+    color: var(--k-mute-bg);
+}
+
+/* Preenchimento do fader */
+.key-slider-fill {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: var(--k-track);
+    border-top: 2px solid var(--k-text);
+    pointer-events: none;
+    transition: height var(--dur-fast) ease;
+    z-index: 0;
+}
+
+.deck-key.is-dragging .key-slider-fill {
+    transition: none;
+}
+
+/* Tecla de telemetria (estilo painel): cabeçalho rótulo/valor, número grande, gráfico de 60 s ou barra */
+.deck-key.key-stat-tile {
+    padding: 0;
+    justify-content: stretch;
+    align-items: stretch;
+}
+
+.key-stat {
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(6px, 1.56vmin, 24px) clamp(8px, 1.88vmin, 28px) clamp(6px, 1.56vmin, 24px);
+    gap: 2px;
+    z-index: 1;
+    pointer-events: none;
+    color: var(--k-text);
+}
+
+/* Mascote animado (GIF pixel art) no canto inferior direito da tecla de painel; as linhas abrem espaço */
+.key-stat-mascot {
+    position: absolute;
+    right: 3%;
+    bottom: 4%;
+    height: 42%;
+    max-width: 30%;
+    width: auto;
+    object-fit: contain;
+    image-rendering: pixelated;
+    image-rendering: -webkit-optimize-contrast;
+    pointer-events: none;
+    z-index: 2;
+}
+
+.key-stat.has-mascot .key-stat-meters {
+    padding-right: 31%;
+}
+
+/* Mascote por linha do resumo: imagem à esquerda, texto e barra ao lado */
+.key-stat-meter.has-img {
+    font-size: clamp(10px, calc(2.5vmin * var(--key-font-scale) * var(--stat-font, 1)), 30px);
+    display: flex;
+    align-items: center;
+    gap: 0.4em;
+}
+
+.key-stat-meter-body {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.key-stat-meters:has(.has-img) .key-stat-meter {
+    flex: 1 1 0;
+    min-height: 0;
+}
+
+.key-stat-meter-img {
+    flex: 0 0 auto;
+    height: 9vmin;
+    width: auto;
+    max-width: 12vmin;
+    max-width: 4.5em;
+    object-fit: contain;
+    image-rendering: pixelated;
+    image-rendering: -webkit-optimize-contrast;
+    pointer-events: none;
+}
+
+/* Medidores empilhados (uso de IA): rótulo, prazo e valor por linha, com barra */
+.key-stat-meters {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+}
+
+.key-stat-meter-row {
+    display: flex;
+    align-items: baseline;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
+    font-size: clamp(10px, calc(2.5vmin * var(--key-font-scale) * var(--stat-font, 1)), 30px);
+}
+
+.key-stat-meter-k {
+    flex: 0 1 auto;
+    min-width: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.key-stat-meter-sub {
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0 6px;
+    font-weight: 500;
+    color: inherit;
+    opacity: 0.68;
+    font-size: 0.72em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.key-stat-meter-v {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+.key-stat-meter .key-stat-bar {
+    margin-top: 3px;
+    height: clamp(8px, 2vmin, 22px);
+}
+
+/* Bloco "tocando agora" (Spotify): capa ao fundo, texto sobre degradê, barra de progresso */
+.key-stat.mode-media {
+    justify-content: flex-end;
+    overflow: hidden;
+    border-radius: inherit;
+}
+
+.key-stat.mode-media > * {
+    position: relative;
+    z-index: 1;
+}
+
+.key-stat.mode-media .key-stat-cover,
+.key-stat.mode-media .key-stat-media-shade {
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    z-index: 0;
+}
+
+.key-stat-cover {
+    background-size: cover;      /* Safari 9: sem object-fit a capa vai como background (app.js) */
+    background-position: center;
+}
+
+.key-stat-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.key-stat.mode-media.has-cover .key-stat-media-shade {
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.5) 48%, rgba(0, 0, 0, 0.18) 100%);
+}
+
+.key-stat.mode-media.has-cover {
+    color: #FFFFFF;
+}
+
+.key-stat.mode-media.has-cover .key-stat-label,
+.key-stat.mode-media.has-cover .key-stat-headval {
+    color: rgba(255, 255, 255, 0.82);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.key-stat.mode-media .key-stat-label {
+    color: #1DB954;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: clamp(10px, calc(1.7vmin * var(--key-font-scale) * var(--stat-font, 1)), 18px);
+}
+
+.key-stat.mode-media.has-cover .key-stat-label {
+    color: #1ED760;
+}
+
+.key-stat.mode-media .key-stat-headval {
+    font-weight: 600;
+    text-transform: lowercase;
+    color: var(--k-text-2);
+    font-size: clamp(10px, calc(1.7vmin * var(--key-font-scale) * var(--stat-font, 1)), 18px);
+}
+
+.key-stat-media-spacer {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+
+.key-stat-media-title {
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-size: clamp(12px, calc(2.8vmin * var(--key-font-scale) * var(--stat-font, 1)), 36px);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.key-stat-media-artist {
+    font-weight: 600;
+    line-height: 1.15;
+    font-size: clamp(10px, calc(2.1vmin * var(--key-font-scale) * var(--stat-font, 1)), 26px);
+    color: var(--k-text-2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 3px;
+}
+
+/* A sombra escura só sobre a capa: no vidro claro do dia, na tecla acesa e na madrugada ela vira um halo preto */
+.key-stat.mode-media.has-cover .key-stat-media-title,
+.key-stat.mode-media.has-cover .key-stat-media-artist {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.85);
+}
+
+.key-stat.mode-media.has-cover .key-stat-media-artist {
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.key-stat-media-time {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    font-size: clamp(9px, calc(1.6vmin * var(--key-font-scale) * var(--stat-font, 1)), 18px);
+    color: var(--k-text-2);
+    line-height: 1.1;
+}
+
+.key-stat.mode-media.has-cover .key-stat-media-time {
+    color: rgba(255, 255, 255, 0.72);
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.key-stat-media-time span:empty {
+    display: none;
+}
+
+.key-stat.mode-media .key-stat-bar {
+    height: clamp(4px, 0.9vmin, 10px);
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.key-stat.mode-media .key-stat-bar i {
+    transition: width 0.9s linear, background-color var(--dur-base) var(--ease);
+}
+
+/* Painel de mídia: botões dentro do bloco (player:panel) */
+.key-media-panel {
+    pointer-events: auto;   /* .key-stat tem pointer-events: none; os botões precisam receber o toque */
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    margin-top: clamp(4px, 1.2vmin, 10px);
+}
+
+.key-media-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    background: rgba(255, 255, 255, 0.08);
+    border: 0;
+    padding: 0;
+    width: 20%;
+    height: clamp(26px, 7vmin, 56px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--dur-base) var(--ease), transform var(--dur-base) var(--ease);
+}
+
+.key-media-btn img {
+    width: 60%;
+    height: 60%;
+    object-fit: contain;
+    display: block;
+}
+
+.key-media-play_pause {
+    width: 24%;
+    background: rgba(255, 255, 255, 0.16);
+}
+
+.key-media-panel.is-playing .key-media-play_pause {
+    background: rgba(96, 165, 250, 0.35);
+}
+
+.key-media-panel.is-muted .key-media-mute {
+    background: rgba(220, 38, 38, 0.45);
+}
+
+.key-media-btn.is-pressed,
+.key-media-btn:active {
+    background: rgba(255, 255, 255, 0.28);
+    transform: scale(0.94);
+}
+
+.key-stat.has-text-color .key-stat-label,
+.key-stat.has-text-color .key-stat-headval,
+.key-stat.has-text-color .key-stat-media-artist,
+.key-stat.has-text-color .key-stat-media-time,
+.key-stat.has-text-color .key-stat-meter-sub {
+    color: inherit;
+    opacity: 0.75;
+}
+
+.key-stat-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    line-height: 1.1;
+}
+
+.key-stat-label {
+    font-weight: 700;
+    font-size: clamp(11px, calc(2.66vmin * var(--key-font-scale) * var(--stat-font, 1)), 34px);
+    letter-spacing: -0.01em;
+    color: var(--k-text-2);
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.key-stat-headval {
+    flex-shrink: 0;
+    font-weight: 700;
+    font-size: clamp(11px, calc(2.66vmin * var(--key-font-scale) * var(--stat-font, 1)), 34px);
+    font-variant-numeric: tabular-nums;
+    color: var(--k-text);
+    white-space: nowrap;
+}
+
+.key-stat-big {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: clamp(20px, calc(7.19vmin * var(--key-font-scale) * var(--stat-font, 1)), 110px);
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    min-height: 0;
+}
+
+.key-stat-sub {
+    text-align: center;
+    font-weight: 600;
+    font-size: clamp(10px, calc(2.34vmin * var(--key-font-scale) * var(--stat-font, 1)), 30px);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 2px;
+}
+
+.key-stat-rows {
+    flex: 0 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    padding: 2px 0 4px;
+}
+
+.key-stat-row {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    font-weight: 700;
+    font-size: clamp(11px, calc(2.81vmin * var(--key-font-scale) * var(--stat-font, 1)), 34px);
+    font-variant-numeric: tabular-nums;
+}
+
+.key-stat-rowk { width: 1.1em; text-align: center; }
+.key-stat-rowv { flex: 1; text-align: right; white-space: nowrap; }
+
+.key-stat-chart {
+    flex: 0 0 38%;
+    min-height: 18px;
+    border-radius: 6px;
+    background: var(--k-glass);
+    overflow: hidden;
+    color: var(--k-text);
+}
+
+.key-stat.mode-dual .key-stat-chart,
+.key-stat-chart-tall {
+    flex: 1 1 auto;
+}
+
+.key-stat-chart-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.key-stat-bar {
+    height: clamp(8px, 1.56vmin, 22px);
+    border-radius: 999px;
+    background: var(--k-track);
+    overflow: hidden;
+    margin-top: 2px;
+}
+
+.key-stat-bar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: var(--k-text);
+    border-radius: inherit;
+    transition: width var(--dur-slow) var(--ease), background-color var(--dur-base) var(--ease);
+}
+
+/* Fontes e medidas pelo tamanho da tecla (unidades de contêiner). Só onde existem: o Chrome 81 não tem as unidades e,
+   com var() na mesma linha, aceitaria a declaração ao ler e a anularia ao calcular, perdendo a linha em vmin escrita
+   antes. Mesmos seletores, na mesma ordem de antes; o Safari 9 e o Chrome 81 ficam com as linhas em vmin */
+@supports (width: 1cqmin) {
+    .deck-key.key-span .key-title {
+        font-size: clamp(calc(12px * var(--key-font-scale)), 7cqmin, 40px);
+    }
+
+    .key-stat {
+        padding: clamp(6px, 5cqmin, 24px) clamp(8px, 6cqmin, 28px) clamp(6px, 5cqmin, 24px);
+    }
+
+    .key-stat-meter.has-img {
+        font-size: clamp(10px, calc(8cqmin * var(--key-font-scale) * var(--stat-font, 1)), 30px);
+    }
+
+    .key-stat-meter-img {
+        height: clamp(2.4em, 22cqmin, 7em);
+    }
+
+    .key-stat-meter-row {
+        font-size: clamp(10px, calc(8cqmin * var(--key-font-scale) * var(--stat-font, 1)), 30px);
+    }
+
+    .key-stat-meter .key-stat-bar {
+        height: clamp(8px, 6cqmin, 22px);
+    }
+
+    .key-stat.mode-media .key-stat-label {
+        font-size: clamp(10px, calc(5.5cqmin * var(--key-font-scale) * var(--stat-font, 1)), 18px);
+    }
+
+    .key-stat.mode-media .key-stat-headval {
+        font-size: clamp(10px, calc(5.5cqmin * var(--key-font-scale) * var(--stat-font, 1)), 18px);
+    }
+
+    .key-stat-media-title {
+        font-size: clamp(12px, calc(8.5cqmin * var(--key-font-scale) * var(--stat-font, 1)), 36px);
+    }
+
+    .key-stat-media-artist {
+        font-size: clamp(10px, calc(6.5cqmin * var(--key-font-scale) * var(--stat-font, 1)), 26px);
+    }
+
+    .key-stat-media-time {
+        font-size: clamp(9px, calc(5cqmin * var(--key-font-scale) * var(--stat-font, 1)), 18px);
+    }
+
+    .key-stat.mode-media .key-stat-bar {
+        height: clamp(4px, 2.8cqmin, 10px);
+    }
+
+    .key-media-panel {
+        margin-top: clamp(4px, 3.5cqmin, 10px);
+    }
+
+    .key-media-btn {
+        height: clamp(26px, 20cqmin, 56px);
+    }
+
+    .key-stat-label {
+        font-size: clamp(11px, calc(8.5cqmin * var(--key-font-scale) * var(--stat-font, 1)), 34px);
+    }
+
+    .key-stat-headval {
+        font-size: clamp(11px, calc(8.5cqmin * var(--key-font-scale) * var(--stat-font, 1)), 34px);
+    }
+
+    .key-stat-big {
+        font-size: clamp(20px, calc(23cqmin * var(--key-font-scale) * var(--stat-font, 1)), 110px);
+    }
+
+    .key-stat-sub {
+        font-size: clamp(10px, calc(7.5cqmin * var(--key-font-scale) * var(--stat-font, 1)), 30px);
+    }
+
+    .key-stat-row {
+        font-size: clamp(11px, calc(9cqmin * var(--key-font-scale) * var(--stat-font, 1)), 34px);
+    }
+
+    .key-stat-bar {
+        height: clamp(8px, 5cqmin, 22px);
+    }
+}
+
+/* Tecla de plugin: a imagem ocupa a tecla inteira, título sobreposto embaixo (como no Stream Deck) */
+.deck-key.key-image-fill {
+    padding: 0;
+    background: #000;
+}
+
+.deck-key.key-image-fill .key-icon {
+    position: absolute;
+    top: 0; right: 0; bottom: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    max-height: none;
+    object-fit: contain;
+    margin: 0;
+    border-radius: inherit;
+}
+
+.deck-key.key-image-fill .key-title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 4px 8px 7px;
+    color: #FFFFFF;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9), 0 0 2px rgba(0, 0, 0, 0.9);
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0));
+    z-index: 1;
+}
+
+.deck-key.key-image-fill .key-title:empty {
+    display: none;
+}
+
+/* Fader deitado: ícone e título em cima, trilho atravessado embaixo (arrasta para o lado) */
+.deck-key.key-wide {
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 10px 14px;
+}
+
+.deck-key.key-wide .key-icon {
+    position: absolute;
+    top: 10px;
+    left: 14px;
+    margin: 0;
+}
+
+.deck-key.key-wide .key-title {
+    position: absolute;
+    top: 12px;
+    left: 50px;
+    right: 64px;
+    width: auto;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    z-index: 1;
+}
+
+.deck-key.key-wide.has-auto-btn .key-title {
+    left: 64px;
+}
+
+.deck-key.key-wide .key-badge {
+    top: 10px;
+    right: 14px;
+}
+
+/* Seletor duplo: vence a regra base .key-slider-track (em pé), declarada depois */
+.key-slider-track.key-slider-track-h {
+    position: absolute;
+    left: 14px;
+    right: 14px;
+    top: auto;
+    bottom: 12px;
+    height: 34%;
+    max-height: 44px;
+    width: auto;
+    max-width: none;
+    transform: none;
+    border-radius: 999px;
+    background: var(--k-track);
+    border: 1px solid var(--k-glass-border);
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.key-slider-track.key-slider-track-h .key-slider-fill {
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: auto;
+    height: 100%;
+    border-top: 0;
+    border-right: 0;
+    background: var(--k-fill);
+    border-radius: 999px 0 0 999px;
+    transition: width var(--dur-fast) ease;
+}
+
+/* Spotify: controles em cima e o volume do Spotify deitado embaixo, num bloco só */
+.deck-key.key-mixer .key-transport-bar {
+    bottom: auto;
+    top: 6%;
+    height: 54%;
+}
+
+.deck-key.key-mixer .key-transport-btn {
+    height: 78%;
+}
+
+.deck-key.key-mixer .key-title {
+    display: none;
+}
+
+.deck-key.key-mixer .key-badge {
+    top: auto;
+    bottom: 13px;
+    right: 20px;
+    z-index: 2;
+}
+
+.deck-key.key-mixer .key-slider-track.key-slider-track-h {
+    height: 26%;
+    bottom: 10px;
+}
+
+/* Telemetria: --stat-font (inline, 0.5 a 2.5) multiplica as fontes do bloco */
+
+/* Fader alto (2 linhas): trilho estreito no centro, ícone em cima, título embaixo */
+.deck-key.key-tall {
+    justify-content: flex-end;
+    padding: 12px 6px 9px;
+    /* régua estreita centralizada na coluna (58% do bloco, no mínimo 84 px): a caixa e o raio vêm do placeRect do app.js */
+    min-width: 84px;
+}
+
+.deck-key.key-tall .key-icon {
+    position: absolute;
+    top: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 40%;
+    max-width: 40px;
+    height: auto;
+    aspect-ratio: 1;
+    margin: 0;
+}
+
+.deck-key.key-tall .key-badge {
+    top: auto;
+    bottom: 34px;
+    right: auto;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.key-slider-track {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 46%;
+    max-width: 56px;
+    top: 24%;
+    bottom: 58px;
+    border-radius: 999px;
+    background: var(--k-track);
+    border: 1px solid var(--k-glass-border);
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* Dentro do trilho a parte cheia é opaca, sem traço: a linha "volume" da prévia (--k-fill) */
+.key-slider-track .key-slider-fill {
+    border-top: 0;
+    background: var(--k-fill);
+    border-radius: 0 0 999px 999px;
+}
+
+.deck-key.key-tall .key-title {
+    position: relative;
+    z-index: 1;
+}
+
+/* Bloco de controles do Spotify (anterior · play/pause · próxima) */
+.deck-key.key-transport {
+    justify-content: flex-end;
+}
+
+.deck-key.key-transport .key-icon {
+    display: none;
+}
+
+.key-transport-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+    z-index: 1;
+}
+
+.key-transport-btn {
+    appearance: none;
+    -webkit-appearance: none;
+    background: transparent;
+    border: 0;
+    padding: 0;
+    width: 24%;
+    height: 44%;
+    max-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--dur-base) var(--ease), transform var(--dur-base) var(--ease);
+}
+
+.key-transport-btn img {
+    width: 62%;
+    height: 62%;
+    object-fit: contain;
+    display: block;
+}
+
+.key-transport-play_pause {
+    width: 30%;
+    height: 56%;
+    background: rgba(255, 255, 255, 0.07);
+}
+
+.deck-key.key-transport.is-playing .key-transport-play_pause {
+    background: rgba(29, 185, 84, 0.22);
+}
+
+.key-transport-btn.is-pressed,
+.key-transport-btn:active {
+    background: rgba(255, 255, 255, 0.16);
+    transform: scale(0.94);
+}
+
+.deck-key.key-transport .key-title {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 8px;
+    z-index: 1;
+}
+
+/* Botão AUTO do fader de ventoinhas: o símbolo da ventoinha é o botão; o estado aparece em volta */
+.key-auto-btn {
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 6px 8px 5px;
+    border-radius: 14px;
+    border: 1px solid var(--k-glass-border);
+    background: var(--k-track);
+    color: var(--k-text-2);
+    font-family: var(--font-mono);
+    font-size: calc(9px * var(--key-font-scale));
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition: background-color var(--dur-base) var(--ease), color var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease);
+}
+
+.deck-key .key-auto-btn .key-icon,
+.deck-key.key-tall .key-auto-btn .key-icon,
+.deck-key.key-span .key-auto-btn .key-icon {
+    position: static;
+    top: auto;
+    left: auto;
+    transform: none;
+    margin: 0;
+    display: block;
+    max-width: none;
+}
+
+.key-auto-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.key-auto-btn i {
+    display: block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #6B7280;
+}
+
+.key-auto-btn.is-on {
+    background: #1D4ED8;
+    border-color: #3B82F6;
+    color: #FFFFFF;
+}
+
+.key-auto-btn.is-on i {
+    background: #86EFAC;
+    box-shadow: 0 0 6px rgba(134, 239, 172, 0.9);
+}
+
+.key-auto-btn.is-unavailable {
+    opacity: 0.45;
+    cursor: default;
+}
+
+.key-auto-btn.is-busy {
+    opacity: 0.7;
+}
+
+.key-auto-btn:active {
+    transform: scale(0.96);
+}
+
+/* Fader alto: o botão é a "tampa" do fader: largura inteira, mesmo arredondamento do topo (o raio inline da tecla) */
+.deck-key.key-tall .key-auto-btn {
+    top: 0;
+    left: 0;
+    right: 0;
+    transform: none;
+    padding: 18px 8px 9px;
+    border: 0;
+    border-bottom: 1px solid var(--k-glass-border);
+    border-top-left-radius: inherit;
+    border-top-right-radius: inherit;
+    border-bottom-left-radius: 18px;
+    border-bottom-right-radius: 18px;
+    background: transparent;
+}
+
+.deck-key.key-tall .key-auto-btn.is-on {
+    background: #1D4ED8;
+    border-bottom-color: #3B82F6;
+}
+
+.deck-key.key-tall .key-auto-btn:active {
+    transform: scale(0.97);
+}
+
+.deck-key.has-auto-btn .key-icon {
+    width: 28px;
+    height: 28px;
+}
+
+.deck-key.key-tall.has-auto-btn .key-icon {
+    width: 32px;
+    height: 32px;
+    max-width: none;
+}
+
+.key-badge {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: var(--k-track);
+    border: 1px solid var(--k-glass-border);
+    color: var(--k-text-2);
+    font-size: calc(10px * var(--key-font-scale));
+    font-weight: 600;
+    line-height: 1;
+    padding: 3px 6px;
+    border-radius: 5px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    z-index: 2;
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+}
+
+.key-badge[style*="background-color"] {
+    color: #FFFFFF;
+    border-color: transparent;
+}
+
+.key-icon {
+    width: 36px;
+    height: 36px;
+    object-fit: contain;
+    margin: auto 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Ícones: os PNG embutidos são quase brancos. No vidro claro do dia (menos no mudo, no fundo escuro do dono e na
+   imagem que ocupa a tecla) e no preenchimento aceso (menos na madrugada e no mudo) ficam escuros, com o filtro do tema
+   claro da V1; os botões de mídia sem capa vão junto. Na madrugada ficam avermelhados (valor a calibrar na captura), e
+   mais claros no aceso e no mudo, como o glifo da prévia */
+[data-tema="dia"] .deck-key:not(.has-dark-bg):not(.key-image-fill):not(.key-muted) .key-icon,
+[data-tema="dia"] .deck-key:not(.has-dark-bg):not(.key-muted) .key-transport-btn img,
+[data-tema="dia"] .deck-key:not(.has-dark-bg):not(.key-muted) .key-stat:not(.has-cover) .key-media-btn img,
+:root:not([data-tema="madrugada"]) .deck-key.active-toggle:not(.key-muted):not(.key-image-fill) .key-icon,
+:root:not([data-tema="madrugada"]) .deck-key.active-toggle:not(.key-muted) .key-transport-btn img,
+:root:not([data-tema="madrugada"]) .deck-key.active-toggle:not(.key-muted) .key-stat:not(.has-cover) .key-media-btn img {
+    -webkit-filter: invert(0.85) hue-rotate(180deg);
+    filter: invert(0.85) hue-rotate(180deg);
+}
+
+[data-tema="madrugada"] .deck-key:not(.key-image-fill) .key-icon {
+    -webkit-filter: sepia(1) saturate(6) hue-rotate(-50deg) brightness(0.75);
+    filter: sepia(1) saturate(6) hue-rotate(-50deg) brightness(0.75);
+}
+
+[data-tema="madrugada"] .deck-key .key-transport-btn img,
+[data-tema="madrugada"] .deck-key .key-media-btn img {
+    -webkit-filter: sepia(1) saturate(6) hue-rotate(-50deg) brightness(0.75);
+    filter: sepia(1) saturate(6) hue-rotate(-50deg) brightness(0.75);
+}
+
+[data-tema="madrugada"] .deck-key.active-toggle:not(.key-image-fill) .key-icon,
+[data-tema="madrugada"] .deck-key.key-muted:not(.key-image-fill) .key-icon {
+    -webkit-filter: sepia(1) saturate(6) hue-rotate(-50deg);
+    filter: sepia(1) saturate(6) hue-rotate(-50deg);
+}
+
+/* Fundo escuro escolhido pelo dono: o texto de dentro (e a parte cheia do fader) fica claro em qualquer tema */
+.deck-key.has-dark-bg {
+    --k-text: #E6E8EF;
+    --k-text-2: rgba(230, 232, 239, 0.72);
+    --k-track: rgba(255, 255, 255, 0.2);
+    --k-fill: #E6E8EF;
+}
+
+.key-title {
+    font-size: calc(12px * var(--key-font-scale));
+    font-weight: 500;
+    color: var(--k-text);
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    width: 100%;
+    pointer-events: none;
+    z-index: 1;
+    line-height: 1.3;
+}
+
+/* ==========================================================================
+   Folha de opções
+   ========================================================================== */
+.sheet-backdrop {
+    position: fixed;
+    top: 0; right: 0; bottom: 0; left: 0;
+    background: rgba(11, 12, 16, 0.5);
+    z-index: 30;
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding: 48px var(--space-3) var(--space-3);
+    /* Áreas seguras (entalhe, barra de início), gravadas pelo app.js a partir da sonda: bordas transparentes somam
+       ao padding sem var() dentro de calc(), que o Safari 9 anula */
+    border-style: solid;
+    border-color: transparent;
+    border-width: 0;
+    border-top-width: var(--safe-t, 0px);
+    border-right-width: var(--safe-r, 0px);
+    border-bottom-width: var(--safe-b, 0px);
+    border-left-width: var(--safe-l, 0px);
+}
+
+.sheet {
+    width: 100%;
+    max-width: 320px;
+    width: min(320px, 100%);
+    max-height: calc(100% - 8px);
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-modal);
+    padding: var(--space-3) var(--space-4) var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    animation: sheet-in var(--dur-slow) var(--ease);
+}
+
+@keyframes sheet-in {
+    from { opacity: 0; transform: translateY(-6px); }
+    to { opacity: 1; transform: none; }
+}
+
+.sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+}
+
+.sheet-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.sheet-status-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--danger);
+}
+
+.sheet-status-dot[data-state="connected"] { background: var(--success); }
+.sheet-status-dot[data-state="connecting"] { background: var(--warn); }
+
+.sheet-close {
+    width: 44px;
+    height: 44px;
+    margin: -6px -10px -6px 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: var(--radius-sm);
+    color: var(--muted);
+}
+
+.sheet-close:hover {
+    background: var(--surface-2);
+    color: var(--text);
+}
+
+.sheet-close .ico {
+    width: 18px;
+    height: 18px;
+}
+
+.sheet-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 8px 10px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 12.5px;
+}
+
+.sheet-info > div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    min-width: 0;
+}
+
+.sheet-info dt {
+    color: var(--muted);
+    flex: 0 0 auto;
+}
+
+.sheet-info dd {
+    color: var(--text);
+    font-weight: 500;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sheet-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+}
+
+.sheet-label {
+    font-size: 13px;
+    color: var(--text);
+    font-weight: 500;
+}
+
+/* Linha de estado abaixo de um ajuste (ex.: "Manter tela acesa" ativo/aguardando toque) */
+.sheet-row { flex-wrap: wrap; }
+.sheet-hint {
+    width: 100%;
+    font-size: 11px;
+    line-height: 1.3;
+    color: var(--text);
+    opacity: .65;
+    margin-top: 2px;
+}
+.sheet-hint:empty { display: none; }
+
+.segmented {
+    display: inline-flex;
+    gap: 2px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 3px;
+}
+
+.segmented button {
+    min-width: 44px;
+    min-height: 38px;
+    padding: 0 12px;
+    border-radius: var(--radius-xs);
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--muted);
+    transition: background-color var(--dur-base) var(--ease), color var(--dur-base) var(--ease);
+}
+
+.segmented button:hover {
+    color: var(--text);
+}
+
+.segmented button[aria-pressed="true"] {
+    background: var(--surface-2);
+    color: var(--text);
+    font-weight: 600;
+    box-shadow: inset 0 0 0 1px var(--border);
+}
+
+/* Tema do aparelho na folha: quatro opções ("Igual ao PC" a "Madrugada") numa linha inteira, abaixo do rótulo */
+.segmented-wide { width: 100%; }
+.segmented-wide button { flex: 1 1 auto; padding: 0 8px; }
+
+/* Celular de 320 px: "Igual ao PC" quebrava em duas linhas */
+@media (max-width: 359px) {
+    .segmented-wide button { padding: 0 5px; white-space: nowrap; }
+}
+
+.sheet-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 44px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    transition: background-color var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease);
+}
+
+.sheet-btn:hover {
+    background: var(--surface-2);
+    border-color: var(--border-hover);
+}
+
+.sheet-btn .ico {
+    color: var(--muted);
+}
+
+.sheet-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 40px;
+    font-size: 12.5px;
+    color: var(--muted);
+    border-radius: var(--radius-sm);
+}
+
+.sheet-link:hover {
+    color: var(--accent);
+}
+
+/* Lista de perfis (toque no nome do perfil, no pé da página Perfil): a folha nasce perto do pé, no centro, e cada perfil é um
+   botão de 44 de altura; o atual leva o aria-current e um sinal de certo. Sem gap (flex em coluna com margem entre os itens) */
+#profile-sheet {
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.profile-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.profile-item {
+    position: relative;
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 0 40px 0 var(--space-3);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    -webkit-box-sizing: border-box;
+    box-sizing: border-box;
+    text-align: left;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    transition: background-color var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease);
+}
+
+.profile-item + .profile-item {
+    margin-top: 6px;
+}
+
+.profile-item:hover {
+    background: var(--surface-2);
+    border-color: var(--border-hover);
+}
+
+.profile-item[aria-current="true"] {
+    background: var(--surface-2);
+    border-color: var(--border-hover);
+    font-weight: 600;
+}
+
+.profile-item[aria-current="true"]::after {
+    content: '';
+    position: absolute;
+    right: 16px;
+    top: 50%;
+    width: 5px;
+    height: 10px;
+    margin-top: -7px;
+    border-style: solid;
+    border-color: currentColor;
+    border-width: 0 2px 2px 0;
+    -webkit-transform: rotate(45deg);
+    transform: rotate(45deg);
+}
+
+/* ==========================================================================
+   Sonda das áreas seguras (viewport-fit=cover): o app.js lê o padding computado (readSafeInsets).
+   constant() é o do iOS 11.0 e env() o de hoje; o Safari 9 não tem nenhum dos dois e fica com 0.
+   ========================================================================== */
+#safe-probe {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 0;
+    height: 0;
+    visibility: hidden;
+    pointer-events: none;
+    padding: 0;
+    padding-top: constant(safe-area-inset-top);
+    padding-right: constant(safe-area-inset-right);
+    padding-bottom: constant(safe-area-inset-bottom);
+    padding-left: constant(safe-area-inset-left);
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-right: env(safe-area-inset-right, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    padding-left: env(safe-area-inset-left, 0px);
+}
+
+/* ==========================================================================
+   Toasts e notificações do servidor (banner no topo)
+   ========================================================================== */
+.toast-container {
+    position: fixed;
+    top: var(--space-3);
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    z-index: 1200;
+    width: calc(100vw - 32px);
+    max-width: 440px;
+    width: min(440px, calc(100vw - 32px));
+    pointer-events: none;
+}
+
+.toast {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    padding: 10px 10px 10px 14px;
+    border-radius: var(--radius-sm);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-size: 13px;
+    line-height: 1.4;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    pointer-events: auto;
+    animation: toast-in var(--dur-slow) var(--ease);
+    position: relative;
+}
+
+.toast::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px;
+    bottom: 10px;
+    width: 2px;
+    border-radius: 1px;
+    background: var(--muted);
+}
+
+.toast-success::before { background: var(--success); }
+.toast-error::before { background: var(--danger); }
+.toast-warning::before { background: var(--warn); }
+.toast-info::before { background: var(--accent); }
+
+.toast-poke {
+    border-color: var(--accent);
+    background: var(--poke-bg);
+}
+
+.toast-poke::before { background: var(--accent); }
+.toast-poke .toast-title { color: var(--accent); }
+
+.toast-leaving {
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 180ms ease, transform 180ms ease;
+}
+
+.toast-body {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.toast-title {
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.toast-text {
+    flex: 1;
+    overflow-wrap: anywhere;
+}
+
+.toast-title + .toast-text {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.toast-close {
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    margin: -4px -2px -4px 0;
+    border-radius: var(--radius-xs);
+    color: var(--muted);
+}
+
+.toast-close:hover {
+    background: rgba(127, 127, 127, 0.12);
+    color: var(--text);
+}
+
+@keyframes toast-in {
+    from { opacity: 0; transform: translateY(-8px); }
+    to { opacity: 1; transform: none; }
+}
+
+/* ==========================================================================
+   Responsivo (1024x540, 1280x800 e menores)
+   ========================================================================== */
+@media (max-height: 600px) {
+    .deck-key {
+        padding: 8px 8px 7px;
+    }
+
+    .stat-card {
+        padding: 3px 8px 4px;
+        gap: 3px;
+    }
+
+    .key-icon {
+        width: 30px;
+        height: 30px;
+    }
+}
+
+/* Alvos de toque >= 44px (tablet) */
+@media (pointer: coarse) {
+    .toast-close { width: 36px; height: 36px; }
+    .segmented button { min-height: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* ==========================================================================
+   Chrome 81 (tablet) não aplica gap em flexbox. O app.js detecta e põe
+   html.no-flex-gap; aqui o mesmo espaçamento vira margem entre os filhos.
+   (gap em grid funciona lá, por isso o .hardware-hud fica de fora; o palco não tem gap: o vão vem do motor)
+   ========================================================================== */
+.no-flex-gap .stat-card > * + * { margin-top: 4px; }
+.no-flex-gap .stat-content > * + * { margin-left: 8px; }
+.no-flex-gap .deck-overlay-card > * + * { margin-top: var(--space-2); }
+.no-flex-gap .pair-card > * + * { margin-top: var(--space-3); }
+.no-flex-gap .pair-form > * + * { margin-left: var(--space-2); }
+.no-flex-gap .key-stat > * + * { margin-top: 2px; }
+.no-flex-gap .key-stat-head > * + * { margin-left: 8px; }
+.no-flex-gap .key-stat-rows > * + * { margin-top: 2px; }
+.no-flex-gap .key-stat-row > * + * { margin-left: 8px; }
+.no-flex-gap .key-stat-meter.has-img > * + * { margin-left: 0.4em; }
+.no-flex-gap .key-auto-btn > * + * { margin-top: 3px; }
+.no-flex-gap .key-auto-label > * + * { margin-left: 4px; }
+.no-flex-gap .sheet > * + * { margin-top: var(--space-3); }
+.no-flex-gap .sheet-head > * + * { margin-left: var(--space-2); }
+.no-flex-gap .sheet-status > * + * { margin-left: 8px; }
+.no-flex-gap .sheet-info > * + * { margin-top: 4px; }
+.no-flex-gap .sheet-info > div > * + * { margin-left: var(--space-3); }
+.no-flex-gap .sheet-row > * { margin-right: var(--space-3); }
+.no-flex-gap .sheet-row > *:last-child,
+.no-flex-gap .sheet-row > .sheet-hint { margin-right: 0; }
+.no-flex-gap .segmented > * + * { margin-left: 2px; }
+.no-flex-gap .segmented-wide { margin-top: var(--space-3); }
+.no-flex-gap .sheet-btn > * + * { margin-left: 8px; }
+.no-flex-gap .sheet-link > * + * { margin-left: 6px; }
+.no-flex-gap .toast-container > * + * { margin-top: var(--space-2); }
+.no-flex-gap .toast > * + * { margin-left: 10px; }
+.no-flex-gap .toast-body > * + * { margin-top: 2px; }
+
+@media (max-height: 600px) {
+    .no-flex-gap .stat-card > * + * { margin-top: 3px; }
+}
+
+/* ==========================================================================
+   Sem CSS Grid (Safari 9 do iPad 2; iOS 9.3). O app.js detecta e põe html.no-grid. As teclas já são
+   posicionadas em px pelo motor em todo navegador (os 20 px da barra de status do app da Tela de Início vêm da
+   sonda das áreas seguras); o HUD volta a flexbox. Os font-size/height com clamp() têm, logo
+   acima de cada um, uma linha só com o valor preferido (vmin), que é o que vale nesses navegadores.
+   ========================================================================== */
+.no-grid .hardware-hud {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-wrap: wrap;
+    flex-wrap: wrap;
+    margin-right: -8px;
+}
+.no-grid .hardware-hud > .stat-card {
+    -webkit-flex: 1 1 calc(25% - 8px);
+    flex: 1 1 calc(25% - 8px);
+    margin: 0 8px 0 0;
+}
+/* O Safari 9 aceita space-evenly ao ler, mas não o aplica (tudo vai para o início) */
+.no-grid .key-stat-meters,
+.no-grid .key-transport-bar,
+.no-grid .key-media-panel {
+    -webkit-justify-content: space-around;
+    justify-content: space-around;
+}
+
+/* ==========================================================================
+   Sem clamp() (Safari 9 do iPad 2). As regras modernas usam clamp() com var() dentro: o
+   Safari 9.1 aceita a declaração ao ler (por causa do var) e só falha no cálculo, o que
+   anula qualquer fallback escrito antes dela. Por isso os fallbacks ficam aqui, num bloco
+   que só navegadores sem clamp() aplicam. Valores em vmin para o tamanho médio de fonte.
+   ========================================================================== */
+@supports not (font-size: clamp(1px, 1vmin, 2px)) {
+    .deck-key.key-span .key-title { font-size: 2.19vmin; }
+    .key-stat { padding: 1.56vmin 1.88vmin 1.56vmin; }
+    .key-stat-meter-row { font-size: 2.5vmin; }
+    .key-stat-meter.has-img { font-size: 2.5vmin; }
+    .key-stat-meter .key-stat-bar { height: 4vmin; } /* iPad: o dobro do deck moderno */
+    .key-stat.mode-media .key-stat-label { font-size: 1.7vmin; }
+    .key-stat.mode-media .key-stat-headval { font-size: 1.7vmin; }
+    .key-stat-media-title { font-size: 2.8vmin; }
+    .key-stat-media-artist { font-size: 2.1vmin; }
+    .key-stat-media-time { font-size: 1.6vmin; }
+    .key-stat.mode-media .key-stat-bar { height: 0.9vmin; }
+    .key-media-panel { margin-top: 1.2vmin; }
+    .key-media-btn { height: 7vmin; }
+    .key-stat-label { font-size: 2.66vmin; }
+    .key-stat-headval { font-size: 2.66vmin; }
+    .key-stat-big { font-size: 7.19vmin; }
+    .key-stat-sub { font-size: 2.34vmin; }
+    .key-stat-row { font-size: 2.81vmin; }
+    .key-stat-bar { height: 1.56vmin; }
+    .key-auto-btn { font-size: 9px; }
+    .key-badge { font-size: 10px; }
+    .key-title { font-size: 12px; }
+}
+
+/* Fader sem controle nesta plataforma (macOS: só o master): inerte e esmaecido */
+.deck-key.key-unavailable { opacity: 0.55; cursor: default; }
+.deck-key.key-unavailable .key-slider-fill { background: #4B5563; }

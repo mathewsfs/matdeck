@@ -1,0 +1,1204 @@
+{
+ "origem": {
+  "arquivo": "matdeck-v2-previa/previa/deck/deck.js",
+  "md5": "4703b40a77f1a53f85c36df2ea59a410",
+  "constantes": {
+   "GAP": 16,
+   "PAD_X": 24,
+   "PAD_BOTTOM": 48,
+   "PAD_TOP": 24
+  }
+ },
+ "telas": [
+  {
+   "face": "mesa",
+   "w": 1024,
+   "h": 768,
+   "blocos": [
+    {
+     "id": "hora",
+     "tipo": "hora",
+     "rect": {
+      "x": 24,
+      "y": 24,
+      "w": 645,
+      "h": 340
+     }
+    },
+    {
+     "id": "mic",
+     "tipo": "mic",
+     "rect": {
+      "x": 685,
+      "y": 24,
+      "w": 150,
+      "h": 162
+     }
+    },
+    {
+     "id": "surdo",
+     "tipo": "surdo",
+     "rect": {
+      "x": 851,
+      "y": 24,
+      "w": 149,
+      "h": 162
+     }
+    },
+    {
+     "id": "falar",
+     "tipo": "falar",
+     "rect": {
+      "x": 685,
+      "y": 202,
+      "w": 150,
+      "h": 162
+     }
+    },
+    {
+     "id": "focar",
+     "tipo": "focar",
+     "rect": {
+      "x": 851,
+      "y": 202,
+      "w": 149,
+      "h": 162
+     }
+    },
+    {
+     "id": "agora",
+     "tipo": "agora",
+     "rect": {
+      "x": 24,
+      "y": 380,
+      "w": 480,
+      "h": 340
+     }
+    },
+    {
+     "id": "ctx",
+     "tipo": "contexto",
+     "rect": {
+      "x": 520,
+      "y": 380,
+      "w": 480,
+      "h": 340
+     }
+    }
+   ],
+   "contexto": {
+    "calmo/dia": [
+     {
+      "tipo": "sessao",
+      "c": 0,
+      "r": 0,
+      "w": 3,
+      "h": 2
+     }
+    ],
+    "calmo/noite": [
+     {
+      "tipo": "sessao",
+      "c": 0,
+      "r": 0,
+      "w": 3,
+      "h": 2
+     }
+    ],
+    "calmo/madrugada": [],
+    "chamada/dia": [
+     {
+      "tipo": "sala",
+      "c": 0,
+      "r": 0,
+      "w": 3,
+      "h": 1
+     },
+     {
+      "tipo": "sessaoCurta",
+      "c": 0,
+      "r": 1,
+      "w": 3,
+      "h": 1
+     }
+    ],
+    "chamada/noite": [
+     {
+      "tipo": "sala",
+      "c": 0,
+      "r": 0,
+      "w": 3,
+      "h": 1
+     },
+     {
+      "tipo": "sessaoCurta",
+      "c": 0,
+      "r": 1,
+      "w": 3,
+      "h": 1
+     }
+    ],
+    "chamada/madrugada": [
+     {
+      "tipo": "sala",
+      "c": 0,
+      "r": 0,
+      "w": 3,
+      "h": 1
+     },
+     {
+      "tipo": "sessaoCurta",
+      "c": 0,
+      "r": 1,
+      "w": 3,
+      "h": 1
+     }
+    ],
+    "alerta/dia": [
+     {
+      "tipo": "pedido",
+      "c": 0,
+      "r": 0,
+      "w": 3,
+      "h": 1
+     },
+     {
+      "tipo": "cpuAlerta",
+      "c": 0,
+      "r": 1,
+      "w": 3,
+      "h": 1
+     }
+    ],
+    "alerta/noite": [
+     {
+      "tipo": "pedido",
+      "c": 0,
+      "r": 0,
+      "w": 3,
+      "h": 1
+     },
+     {
+      "tipo": "cpuAlerta",
+      "c": 0,
+      "r": 1,
+      "w": 3,
+      "h": 1
+     }
+    ],
+    "alerta/madrugada": [
+     {
+      "tipo": "pedido",
+      "c": 0,
+      "r": 0,
+      "w": 3,
+      "h": 1
+     },
+     {
+      "tipo": "cpuAlerta",
+      "c": 0,
+      "r": 1,
+      "w": 3,
+      "h": 1
+     }
+    ]
+   }
+  },
+  {
+   "face": "mesa",
+   "w": 1180,
+   "h": 820,
+   "blocos": [
+    {
+     "id": "hora",
+     "tipo": "hora",
+     "rect": {
+      "x": 24,
+      "y": 24,
+      "w": 804,
+      "h": 366
+     }
+    },
+    {
+     "id": "mic",
+     "tipo": "mic",
+     "rect": {
+      "x": 844,
+      "y": 24,
+      "w": 148,
+      "h": 175
+     }
+    },
+    {
+     "id": "surdo",
+     "tipo": "surdo",
+     "rect": {
+      "x": 1008,
+      "y": 24,
+      "w": 148,
+      "h": 175
+     }
+    },
+    {
+     "id": "falar",
+     "tipo": "falar",
+     "rect": {
+      "x": 844,
+      "y": 215,
+      "w": 148,
+      "h": 175
+     }
+    },
+    {
+     "id": "focar",
+     "tipo": "focar",
+     "rect": {
+      "x": 1008,
+      "y": 215,
+      "w": 148,
+      "h": 175
+     }
+    },
+    {
+     "id": "agora",
+     "tipo": "agora",
+     "rect": {
+      "x": 24,
+      "y": 406,
+      "w": 476,
+      "h": 366
+     }
+    },
+    {
+     "id": "ctx",
+     "tipo": "contexto",
+     "rect": {
+      "x": 516,
+      "y": 406,
+      "w": 640,
+      "h": 366
+     }
+    }
+   ],
+   "contexto": {
+    "calmo/dia": [
+     {
+      "tipo": "sessao",
+      "c": 0,
+      "r": 0,
+      "w": 4,
+      "h": 2
+     }
+    ],
+    "calmo/noite": [
+     {
+      "tipo": "sessao",
+      "c": 0,
+      "r": 0,
+      "w": 4,
+      "h": 2
+     }
+    ],
+    "calmo/madrugada": [],
+    "chamada/dia": [
+     {
+      "tipo": "sala",
+      "c": 0,
+      "r": 0,
+      "w": 4,
+      "h": 1
+     },
+     {
+      "tipo": "sessaoCurta",
+      "c": 0,
+      "r": 1,
+      "w": 4,
+      "h": 1
+     }
+    ],
+    "chamada/noite": [
+     {
+      "tipo": "sala",
+      "c": 0,
+      "r": 0,
+      "w": 4,
+      "h": 1
+     },
+     {
+      "tipo": "sessaoCurta",
+      "c": 0,
+      "r": 1,
+      "w": 4,
+      "h": 1
+     }
+    ],
+    "chamada/madrugada": [
+     {
+      "tipo": "sala",
+      "c": 0,
+      "r": 0,
+      "w": 4,
+      "h": 1
+     },
+     {
+      "tipo": "sessaoCurta",
+      "c": 0,
+      "r": 1,
+      "w": 4,
+      "h": 1
+     }
+    ],
+    "alerta/dia": [
+     {
+      "tipo": "pedido",
+      "c": 0,
+      "r": 0,
+      "w": 4,
+      "h": 1
+     },
+     {
+      "tipo": "cpuAlerta",
+      "c": 0,
+      "r": 1,
+      "w": 4,
+      "h": 1
+     }
+    ],
+    "alerta/noite": [
+     {
+      "tipo": "pedido",
+      "c": 0,
+      "r": 0,
+      "w": 4,
+      "h": 1
+     },
+     {
+      "tipo": "cpuAlerta",
+      "c": 0,
+      "r": 1,
+      "w": 4,
+      "h": 1
+     }
+    ],
+    "alerta/madrugada": [
+     {
+      "tipo": "pedido",
+      "c": 0,
+      "r": 0,
+      "w": 4,
+      "h": 1
+     },
+     {
+      "tipo": "cpuAlerta",
+      "c": 0,
+      "r": 1,
+      "w": 4,
+      "h": 1
+     }
+    ]
+   }
+  },
+  {
+   "face": "tocando",
+   "w": 1024,
+   "h": 768,
+   "blocos": [
+    {
+     "id": "capa",
+     "tipo": "capa",
+     "rect": {
+      "x": 24,
+      "y": 24,
+      "w": 551,
+      "h": 554
+     }
+    },
+    {
+     "id": "prev",
+     "tipo": "prev",
+     "rect": {
+      "x": 24,
+      "y": 594,
+      "w": 126,
+      "h": 126
+     }
+    },
+    {
+     "id": "pause",
+     "tipo": "pause",
+     "rect": {
+      "x": 166,
+      "y": 594,
+      "w": 267,
+      "h": 126
+     }
+    },
+    {
+     "id": "next",
+     "tipo": "next",
+     "rect": {
+      "x": 449,
+      "y": 594,
+      "w": 126,
+      "h": 126
+     }
+    },
+    {
+     "id": "hora",
+     "tipo": "hora",
+     "rect": {
+      "x": 591,
+      "y": 24,
+      "w": 409,
+      "h": 126
+     }
+    },
+    {
+     "id": "ctx",
+     "tipo": "contexto",
+     "rect": {
+      "x": 591,
+      "y": 166,
+      "w": 409,
+      "h": 127
+     }
+    },
+    {
+     "id": "faixa",
+     "tipo": "faixa",
+     "rect": {
+      "x": 591,
+      "y": 309,
+      "w": 409,
+      "h": 269
+     }
+    },
+    {
+     "id": "vol",
+     "tipo": "volume",
+     "rect": {
+      "x": 591,
+      "y": 594,
+      "w": 409,
+      "h": 126
+     }
+    }
+   ],
+   "contexto": {
+    "calmo/dia": [],
+    "calmo/noite": [],
+    "calmo/madrugada": [],
+    "chamada/dia": [
+     {
+      "tipo": "mic",
+      "c": 0,
+      "r": 0,
+      "w": 1,
+      "h": 1
+     },
+     {
+      "tipo": "sala",
+      "c": 1,
+      "r": 0,
+      "w": 2,
+      "h": 1
+     }
+    ],
+    "chamada/noite": [
+     {
+      "tipo": "mic",
+      "c": 0,
+      "r": 0,
+      "w": 1,
+      "h": 1
+     },
+     {
+      "tipo": "sala",
+      "c": 1,
+      "r": 0,
+      "w": 2,
+      "h": 1
+     }
+    ],
+    "chamada/madrugada": [
+     {
+      "tipo": "mic",
+      "c": 0,
+      "r": 0,
+      "w": 1,
+      "h": 1
+     },
+     {
+      "tipo": "sala",
+      "c": 1,
+      "r": 0,
+      "w": 2,
+      "h": 1
+     }
+    ],
+    "alerta/dia": [
+     {
+      "tipo": "cpuAlerta",
+      "c": 0,
+      "r": 0,
+      "w": 1,
+      "h": 1
+     },
+     {
+      "tipo": "pedido",
+      "c": 1,
+      "r": 0,
+      "w": 2,
+      "h": 1
+     }
+    ],
+    "alerta/noite": [
+     {
+      "tipo": "cpuAlerta",
+      "c": 0,
+      "r": 0,
+      "w": 1,
+      "h": 1
+     },
+     {
+      "tipo": "pedido",
+      "c": 1,
+      "r": 0,
+      "w": 2,
+      "h": 1
+     }
+    ],
+    "alerta/madrugada": [
+     {
+      "tipo": "cpuAlerta",
+      "c": 0,
+      "r": 0,
+      "w": 1,
+      "h": 1
+     },
+     {
+      "tipo": "pedido",
+      "c": 1,
+      "r": 0,
+      "w": 2,
+      "h": 1
+     }
+    ]
+   }
+  },
+  {
+   "face": "tocando",
+   "w": 1180,
+   "h": 820,
+   "blocos": [
+    {
+     "id": "capa",
+     "tipo": "capa",
+     "rect": {
+      "x": 24,
+      "y": 24,
+      "w": 558,
+      "h": 595
+     }
+    },
+    {
+     "id": "prev",
+     "tipo": "prev",
+     "rect": {
+      "x": 24,
+      "y": 635,
+      "w": 128,
+      "h": 137
+     }
+    },
+    {
+     "id": "pause",
+     "tipo": "pause",
+     "rect": {
+      "x": 168,
+      "y": 635,
+      "w": 271,
+      "h": 137
+     }
+    },
+    {
+     "id": "next",
+     "tipo": "next",
+     "rect": {
+      "x": 455,
+      "y": 635,
+      "w": 127,
+      "h": 137
+     }
+    },
+    {
+     "id": "hora",
+     "tipo": "hora",
+     "rect": {
+      "x": 598,
+      "y": 24,
+      "w": 558,
+      "h": 137
+     }
+    },
+    {
+     "id": "ctx",
+     "tipo": "contexto",
+     "rect": {
+      "x": 598,
+      "y": 177,
+      "w": 558,
+      "h": 137
+     }
+    },
+    {
+     "id": "faixa",
+     "tipo": "faixa",
+     "rect": {
+      "x": 598,
+      "y": 330,
+      "w": 558,
+      "h": 289
+     }
+    },
+    {
+     "id": "vol",
+     "tipo": "volume",
+     "rect": {
+      "x": 598,
+      "y": 635,
+      "w": 558,
+      "h": 137
+     }
+    }
+   ],
+   "contexto": {
+    "calmo/dia": [],
+    "calmo/noite": [],
+    "calmo/madrugada": [],
+    "chamada/dia": [
+     {
+      "tipo": "mic",
+      "c": 0,
+      "r": 0,
+      "w": 1,
+      "h": 1
+     },
+     {
+      "tipo": "sala",
+      "c": 1,
+      "r": 0,
+      "w": 3,
+      "h": 1
+     }
+    ],
+    "chamada/noite": [
+     {
+      "tipo": "mic",
+      "c": 0,
+      "r": 0,
+      "w": 1,
+      "h": 1
+     },
+     {
+      "tipo": "sala",
+      "c": 1,
+      "r": 0,
+      "w": 3,
+      "h": 1
+     }
+    ],
+    "chamada/madrugada": [
+     {
+      "tipo": "mic",
+      "c": 0,
+      "r": 0,
+      "w": 1,
+      "h": 1
+     },
+     {
+      "tipo": "sala",
+      "c": 1,
+      "r": 0,
+      "w": 3,
+      "h": 1
+     }
+    ],
+    "alerta/dia": [
+     {
+      "tipo": "cpuAlerta",
+      "c": 0,
+      "r": 0,
+      "w": 1,
+      "h": 1
+     },
+     {
+      "tipo": "pedido",
+      "c": 1,
+      "r": 0,
+      "w": 3,
+      "h": 1
+     }
+    ],
+    "alerta/noite": [
+     {
+      "tipo": "cpuAlerta",
+      "c": 0,
+      "r": 0,
+      "w": 1,
+      "h": 1
+     },
+     {
+      "tipo": "pedido",
+      "c": 1,
+      "r": 0,
+      "w": 3,
+      "h": 1
+     }
+    ],
+    "alerta/madrugada": [
+     {
+      "tipo": "cpuAlerta",
+      "c": 0,
+      "r": 0,
+      "w": 1,
+      "h": 1
+     },
+     {
+      "tipo": "pedido",
+      "c": 1,
+      "r": 0,
+      "w": 3,
+      "h": 1
+     }
+    ]
+   }
+  },
+  {
+   "face": "sistema",
+   "w": 1024,
+   "h": 768,
+   "blocos": [
+    {
+     "id": "cpu",
+     "tipo": "grande",
+     "rect": {
+      "x": 24,
+      "y": 24,
+      "w": 315,
+      "h": 340
+     }
+    },
+    {
+     "id": "gpu",
+     "tipo": "grande",
+     "rect": {
+      "x": 355,
+      "y": 24,
+      "w": 314,
+      "h": 340
+     }
+    },
+    {
+     "id": "ram",
+     "tipo": "grande",
+     "rect": {
+      "x": 24,
+      "y": 380,
+      "w": 315,
+      "h": 340
+     }
+    },
+    {
+     "id": "ia",
+     "tipo": "grandeIa",
+     "rect": {
+      "x": 355,
+      "y": 380,
+      "w": 314,
+      "h": 340
+     }
+    },
+    {
+     "id": "hora",
+     "tipo": "hora",
+     "rect": {
+      "x": 685,
+      "y": 24,
+      "w": 315,
+      "h": 162
+     }
+    },
+    {
+     "id": "ctx",
+     "tipo": "contexto",
+     "rect": {
+      "x": 685,
+      "y": 202,
+      "w": 315,
+      "h": 518
+     }
+    }
+   ],
+   "contexto": {
+    "calmo/dia": [
+     {
+      "tipo": "sessoes",
+      "c": 0,
+      "r": 0,
+      "w": 2,
+      "h": 3
+     }
+    ],
+    "calmo/noite": [
+     {
+      "tipo": "sessoes",
+      "c": 0,
+      "r": 0,
+      "w": 2,
+      "h": 3
+     }
+    ],
+    "calmo/madrugada": [
+     {
+      "tipo": "sessoes",
+      "c": 0,
+      "r": 0,
+      "w": 2,
+      "h": 3
+     }
+    ],
+    "chamada/dia": [
+     {
+      "tipo": "mic",
+      "c": 0,
+      "r": 0,
+      "w": 1,
+      "h": 1
+     },
+     {
+      "tipo": "sala",
+      "c": 1,
+      "r": 0,
+      "w": 1,
+      "h": 1
+     },
+     {
+      "tipo": "sessoes",
+      "c": 0,
+      "r": 1,
+      "w": 2,
+      "h": 2
+     }
+    ],
+    "chamada/noite": [
+     {
+      "tipo": "mic",
+      "c": 0,
+      "r": 0,
+      "w": 1,
+      "h": 1
+     },
+     {
+      "tipo": "sala",
+      "c": 1,
+      "r": 0,
+      "w": 1,
+      "h": 1
+     },
+     {
+      "tipo": "sessoes",
+      "c": 0,
+      "r": 1,
+      "w": 2,
+      "h": 2
+     }
+    ],
+    "chamada/madrugada": [
+     {
+      "tipo": "mic",
+      "c": 0,
+      "r": 0,
+      "w": 1,
+      "h": 1
+     },
+     {
+      "tipo": "sala",
+      "c": 1,
+      "r": 0,
+      "w": 1,
+      "h": 1
+     },
+     {
+      "tipo": "sessoes",
+      "c": 0,
+      "r": 1,
+      "w": 2,
+      "h": 2
+     }
+    ],
+    "alerta/dia": [
+     {
+      "tipo": "pedido",
+      "c": 0,
+      "r": 0,
+      "w": 2,
+      "h": 1
+     },
+     {
+      "tipo": "sessoes",
+      "c": 0,
+      "r": 1,
+      "w": 2,
+      "h": 2
+     }
+    ],
+    "alerta/noite": [
+     {
+      "tipo": "pedido",
+      "c": 0,
+      "r": 0,
+      "w": 2,
+      "h": 1
+     },
+     {
+      "tipo": "sessoes",
+      "c": 0,
+      "r": 1,
+      "w": 2,
+      "h": 2
+     }
+    ],
+    "alerta/madrugada": [
+     {
+      "tipo": "pedido",
+      "c": 0,
+      "r": 0,
+      "w": 2,
+      "h": 1
+     },
+     {
+      "tipo": "sessoes",
+      "c": 0,
+      "r": 1,
+      "w": 2,
+      "h": 2
+     }
+    ]
+   }
+  },
+  {
+   "face": "sistema",
+   "w": 1180,
+   "h": 820,
+   "blocos": [
+    {
+     "id": "cpu",
+     "tipo": "grande",
+     "rect": {
+      "x": 24,
+      "y": 24,
+      "w": 312,
+      "h": 366
+     }
+    },
+    {
+     "id": "gpu",
+     "tipo": "grande",
+     "rect": {
+      "x": 352,
+      "y": 24,
+      "w": 312,
+      "h": 366
+     }
+    },
+    {
+     "id": "ram",
+     "tipo": "grande",
+     "rect": {
+      "x": 24,
+      "y": 406,
+      "w": 312,
+      "h": 366
+     }
+    },
+    {
+     "id": "ia",
+     "tipo": "grandeIa",
+     "rect": {
+      "x": 352,
+      "y": 406,
+      "w": 312,
+      "h": 366
+     }
+    },
+    {
+     "id": "hora",
+     "tipo": "hora",
+     "rect": {
+      "x": 680,
+      "y": 24,
+      "w": 476,
+      "h": 175
+     }
+    },
+    {
+     "id": "ctx",
+     "tipo": "contexto",
+     "rect": {
+      "x": 680,
+      "y": 215,
+      "w": 476,
+      "h": 557
+     }
+    }
+   ],
+   "contexto": {
+    "calmo/dia": [
+     {
+      "tipo": "sessoes",
+      "c": 0,
+      "r": 0,
+      "w": 3,
+      "h": 3
+     }
+    ],
+    "calmo/noite": [
+     {
+      "tipo": "sessoes",
+      "c": 0,
+      "r": 0,
+      "w": 3,
+      "h": 3
+     }
+    ],
+    "calmo/madrugada": [
+     {
+      "tipo": "sessoes",
+      "c": 0,
+      "r": 0,
+      "w": 3,
+      "h": 3
+     }
+    ],
+    "chamada/dia": [
+     {
+      "tipo": "mic",
+      "c": 0,
+      "r": 0,
+      "w": 1,
+      "h": 1
+     },
+     {
+      "tipo": "sala",
+      "c": 1,
+      "r": 0,
+      "w": 2,
+      "h": 1
+     },
+     {
+      "tipo": "sessoes",
+      "c": 0,
+      "r": 1,
+      "w": 3,
+      "h": 2
+     }
+    ],
+    "chamada/noite": [
+     {
+      "tipo": "mic",
+      "c": 0,
+      "r": 0,
+      "w": 1,
+      "h": 1
+     },
+     {
+      "tipo": "sala",
+      "c": 1,
+      "r": 0,
+      "w": 2,
+      "h": 1
+     },
+     {
+      "tipo": "sessoes",
+      "c": 0,
+      "r": 1,
+      "w": 3,
+      "h": 2
+     }
+    ],
+    "chamada/madrugada": [
+     {
+      "tipo": "mic",
+      "c": 0,
+      "r": 0,
+      "w": 1,
+      "h": 1
+     },
+     {
+      "tipo": "sala",
+      "c": 1,
+      "r": 0,
+      "w": 2,
+      "h": 1
+     },
+     {
+      "tipo": "sessoes",
+      "c": 0,
+      "r": 1,
+      "w": 3,
+      "h": 2
+     }
+    ],
+    "alerta/dia": [
+     {
+      "tipo": "pedido",
+      "c": 0,
+      "r": 0,
+      "w": 3,
+      "h": 1
+     },
+     {
+      "tipo": "sessoes",
+      "c": 0,
+      "r": 1,
+      "w": 3,
+      "h": 2
+     }
+    ],
+    "alerta/noite": [
+     {
+      "tipo": "pedido",
+      "c": 0,
+      "r": 0,
+      "w": 3,
+      "h": 1
+     },
+     {
+      "tipo": "sessoes",
+      "c": 0,
+      "r": 1,
+      "w": 3,
+      "h": 2
+     }
+    ],
+    "alerta/madrugada": [
+     {
+      "tipo": "pedido",
+      "c": 0,
+      "r": 0,
+      "w": 3,
+      "h": 1
+     },
+     {
+      "tipo": "sessoes",
+      "c": 0,
+      "r": 1,
+      "w": 3,
+      "h": 2
+     }
+    ]
+   }
+  }
+ ]
+}
