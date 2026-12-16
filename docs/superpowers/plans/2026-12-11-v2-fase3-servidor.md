@@ -132,8 +132,8 @@ faces no gerenciador ficam para o plano da fase 4 (C8); a fase 3 só garante o `
   ligam com qualquer cliente conectado. A fase 3 só muda **para quem** o estado vai (`liveProfileIds`, Tarefa 7).
 - **Código:** CommonJS, nomes de código em inglês, sem dependência npm nova. Campos do documento e do protocolo em
   português, como a spec fixa (`papel`, `larga`, `ajuste`, `prio`, `pagina`, `vista`).
-- **Commits:** por caminho explícito (nunca `git add -A`), Conventional Commits em português, terminando com
-  `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`. Nada de push, merge, tag ou Flatpak nas tarefas.
+- **Commits:** por caminho explícito (nunca `git add -A`), Conventional Commits em português. Nada de push, merge,
+  tag ou Flatpak nas tarefas.
 - **`/api/faces`** fica atrás da guarda global: só este PC, fora do `DEVICE_GET_PATHS`, como o `/api/presets`.
 
 ## Review Focus
@@ -409,8 +409,6 @@ feat(servidor): uid estável, prioridade e ajuste por classe nas teclas dos perf
 - o normalize dá uid às teclas ocupantes, mantém o uid ao mover, herda pelo índice quem posta sem uid e descarta ao limpar
 - uid válido é o que o motor aceita como id (nunca k<n> nem nome do Object.prototype)
 - prio de 0 a 100, vista capa|faixa e ajuste só das quatro classes derivadas; nada é gravado como padrão
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 EOF
 ```
 
@@ -524,7 +522,7 @@ section('2 catálogo e Contexto', () => {
 
 ```bash
 git add server/src/actionCatalog.js server/src/contextBlock.js server/test/unit/faces-server.test.js
-git commit -m "feat(servidor): ações de hora e Contexto no catálogo e o estado do Contexto por face" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+git commit -m "feat(servidor): ações de hora e Contexto no catálogo e o estado do Contexto por face"
 ```
 
 ---
@@ -665,7 +663,7 @@ section('3 faces.json e padrões', () => {
 
 ```bash
 git add server/src/faceDefaults.js server/src/faceManager.js server/src/presetManager.js server/test/unit/faces-server.test.js
-git commit -m "feat(servidor): faces Mesa, Tocando e Sistema guardadas em faces.json, com padrões no código e rev com 409" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+git commit -m "feat(servidor): faces Mesa, Tocando e Sistema guardadas em faces.json, com padrões no código e rev com 409"
 ```
 
 ---
@@ -799,8 +797,6 @@ feat(servidor): faces endereçáveis como face:<id>, com estado vivo, Contexto d
 
 - face nunca vira perfil ativo (switchProfile, rotas, Auto-Perfil e visibilidade recusam)
 - toque numa parte do Contexto é resolvido no servidor; o aparelho nunca manda actionId
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 EOF
 ```
 
@@ -861,7 +857,7 @@ section('5 rotas /api/faces', async () => {
 
 ```bash
 git add server/src/index.js server/test/unit/faces-server.test.js
-git commit -m "feat(servidor): rotas /api/faces para ler, gravar com baseRev e restaurar o padrão das faces" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+git commit -m "feat(servidor): rotas /api/faces para ler, gravar com baseRev e restaurar o padrão das faces"
 ```
 
 ---
@@ -1051,8 +1047,6 @@ feat(protocolo): loadFace e pageVisible; o updateKey de uma face vai só a quem 
 - só clientes com caps faces recebem algo de face; o deck V1, o gerenciador e o Android seguem iguais
 - sem pageVisible (nem pagina no hello) nenhuma face está visível; o hello sem pagina não apaga a página
 - o live por aparelho conta só o deck que desenha pelo motor e acompanha o pageVisible e a troca de perfil
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 EOF
 ```
 
@@ -1206,8 +1200,6 @@ feat(servidor): telemetria e Contexto chegam às faces visíveis, sem mudar o tr
 - os laços de estado vivo percorrem o perfil atual e as faces que algum aparelho está vendo
 - o espelho do hub (Discord, TeamSpeak, OBS, Meet, Nextcloud) vai às faces só com o estado do próprio dono
 - a RAM ganha série de 60 s, enviada só às faces; os coletores seguem pelo número de clientes
-
-Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 EOF
 ```
 
@@ -1289,7 +1281,7 @@ server.config.set('ui', { deck: { paginas: 'faces-e-perfis' } });
 
 ```bash
 git add server/src/deckHello.js server/src/config.js server/web/manage.html server/test/unit/deck-hello.test.js
-git commit -m "feat(deck): escolha das páginas do deck (faces e perfis, só perfis, só faces) pelo deckConfig" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
+git commit -m "feat(deck): escolha das páginas do deck (faces e perfis, só perfis, só faces) pelo deckConfig"
 ```
 
 ---

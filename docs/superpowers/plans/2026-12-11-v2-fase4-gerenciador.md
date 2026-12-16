@@ -44,8 +44,7 @@ o inspetor com a prateleira passaria desse teto.
     arquivo novo.
 - **Toda mudança no `app.js` regenera o `app.legacy.js`:** `cd "$RAIZ/scripts/legacy-build" && npm run build`. A CI
   compara os dois.
-- **Commit:** só por caminho explícito, mensagem em português no Conventional Commits, terminando em
-  `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+- **Commit:** só por caminho explícito, mensagem em português no Conventional Commits.
 
 ---
 
