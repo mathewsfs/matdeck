@@ -1,0 +1,2 @@
+# Falso positivo da regra generic-api-key: a linha compara `v1InKeys.length`, não guarda chave nenhuma.
+c66042e8b8d66ac6ab1d04a1ce1c06d870091da4:server/test/unit/deck-theme.test.js:generic-api-key:529
